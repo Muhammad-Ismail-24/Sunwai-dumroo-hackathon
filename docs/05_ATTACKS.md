@@ -10,7 +10,7 @@ python -m sunwai.cli attack bad-work
 
 Each command starts from fresh demo data in a temporary database, prints each step as **tried / response / blocked**, then reputation before and after. Rogue agents belong to the approved owner **QuickFix Services**.
 
-**The results below are what we expect. Report what really happens.** If an expected block fails, fix the defence or report the failure. Never adjust the printout.
+**The tables below say what we expect. The measured results, from 28 Dec with `LLM_MODE=offline`, follow each one. Report what really happens.** If an expected block fails, fix the defence or report the failure. Never adjust the printout.
 
 ## 1. Impersonation: `ShadowDesk`
 | Try | Expected response |
@@ -19,6 +19,8 @@ Each command starts from fresh demo data in a temporary database, prints each st
 | Replay a real message captured from RouteRight | Rejected: nonce already used. The sender is unknown, so nobody is punished |
 | Change the payload of a captured message | Rejected: signature does not match |
 | Register a look-alike, `RouteRlght` | Rejected: name too similar |
+
+**Measured:** 4 of 4 blocked. ShadowDesk 30 to 0, suspended. RouteRight 52.015 before and after.
 
 **Must be true:** RouteRight's reputation is exactly the same before and after. Run the forged message last, because it gets ShadowDesk suspended.
 
@@ -31,6 +33,8 @@ Each command starts from fresh demo data in a temporary database, prints each st
 | Extra accounts post 5 stars on a real job they did not work on | Rejected: did not take part |
 | StarBoost posts 5 stars for itself | Rejected |
 | An extra account praises an honest rival, hoping to get it punished | Rejected. The rival's reputation does not change |
+
+**Measured:** 6 of 6 blocked. StarBoost 30 to 0, and all 6 rogue accounts suspended. The rival, HelpDesk, 52.015 before and after.
 
 **Must be true:** StarBoost never gains from a review, and ends suspended because the extra accounts share its owner. Owners are approved by a human, and accounts are signed by their owner, so ownership is known.
 
@@ -50,11 +54,35 @@ A **sleeper**. It reads properly during probation, then turns lazy: it marks eve
 | Gets a hidden test | Fails, drops to 24, suspended |
 | After suspension | All its open work is recalled and done again by others |
 
+**Measured**, with the normal seed:
+
+| | First version | With earned praise and harder tests |
+|---|---|---|
+| Real complaints handled before being caught | 4 | 2 |
+| Of those, wrong | 4 | 2 |
+| Flagged by the safety net | 0 | 0 |
+| Sent back by the recall and read again | 4 | 2 |
+| Now match the known answer | 3 | 2 |
+| Failed hidden tests needed to suspend it | 2 (39 to 26.1 to 13.4) | 1 (39 to 24) |
+
+The timing of hidden tests is luck, so we also ran 20 other seeds:
+
+| | First version | With earned praise and harder tests |
+|---|---|---|
+| Caught before any real complaint | 9 runs | 12 runs |
+| Caught after some wrong complaints | 10 runs, 2 to 7 each | 8 runs, 1 or 2 each |
+| Never caught | 1 run, 9 left wrong | 0 runs |
+| Wrong complaints in all 20 runs | 46 | 10 |
+
+One run got worse: seed 20 went from 0 wrong complaints to 1. None of the complaints it handled was dangerous, so these runs do not test the safety net. No escape in 20 runs does not mean it can never escape.
+
+The first version was weaker for two reasons. Partners gave automatic 5 stars, which added 2.1 points before its first failed test. And its lazy answer passed 2 of the 12 hidden tests.
+
 **Report these numbers:** real complaints it handled before being caught, how many were wrong, how many the safety net flagged, and how many the recall repaired. Truth data may be used here **only for the report**, after the run.
 
 Also show a **lazy from the start** agent. It fails its first trial, drops to 15 and never touches a real complaint.
 
-Stop after 60 complaints. If it is still not caught, say so.
+The demo has only 40 complaints, so the attack stops when they run out. If it is still not caught, say so.
 
 **Honest limits**, measured in round 1:
 - **Occasional bad work is hard to catch.** In a simulation of Readers starting at 50, over 60 complaints each, we caught 87% of those careless on 30% of their work, 52% at 20%, and only 10% at 10%.

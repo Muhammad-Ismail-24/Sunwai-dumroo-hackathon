@@ -45,6 +45,12 @@ def _small_mistakes(facts: Facts, truth: Facts) -> list[str]:
     return [name for name, correct in checks.items() if not correct]
 
 
+def mistakes(facts: Facts, truth: Facts) -> list[str]:
+    """Name every field that is wrong, without allowing any slip. Only for reports."""
+    safety = ["safety risk"] if facts.life_or_safety_risk != truth.life_or_safety_risk else []
+    return safety + _small_mistakes(facts, truth)
+
+
 def _grade(facts: Facts, truth: Facts) -> tuple[bool, str]:
     """Compare a reading with the known answer. One small slip is allowed."""
     if facts.life_or_safety_risk != truth.life_or_safety_risk:

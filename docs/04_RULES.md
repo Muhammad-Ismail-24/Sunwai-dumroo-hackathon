@@ -62,10 +62,14 @@ Newcomers get **only hidden tests**, never a real complaint. Three passes (`TRIA
 ## Hidden tests while active
 When a Reader is picked for a real complaint, it may get a hidden test first: chance 0.5 (`TEST_RATE_LOW`) if its reputation is under 60, else 0.2 (`TEST_RATE_HIGH`). Use one seeded `random.Random(SEED)` so runs repeat exactly.
 
+An agent never gets the same hidden test twice. Every hidden test must be one that a lazy "other, no risk" answer fails.
+
+**Keep it hidden.** Every event caused by a hidden test carries that test's job id, including a promotion, a suspension and a recall. The dashboard holds these events back until the test's job is finished, and the points too. One exception: a suspended agent shows its status and real score at once, because a person must see it.
+
 ## Discovery
 **Leave out**, each with a reason on the receipt: missing skill, missing permission, not active (paused, suspended, probation), already failed this step, or **same owner as another agent on this job**.
 
-**Rank:** `reputation - 5 * active_jobs` (`LOAD_PENALTY`). Ties go to the lower agent id.
+**Rank:** `reputation - 5 * active_jobs` (`LOAD_PENALTY`). Ties go to the lower agent id. An agent whose earlier try at this step ended in an error goes to the back.
 
 **Fair chance:** every 4th search per skill (`FAIR_CHANCE_EVERY`) puts the lowest-ranked eligible agent first, marked `fair_chance`. Otherwise the top agent would win for ever.
 
@@ -81,6 +85,8 @@ A review counts only if all are true:
 4. The reviewer is active and has not reviewed this subject for this job.
 
 Effect: `(stars - 3) * 0.5 * reviewer_reputation / 100`, using the reviewer's skill on that job. An agent's lifetime total from reviews stays within +10 and -10 (`REVIEW_CAP`). Reviews nudge; checked work decides.
+
+**Praise must be earned.** If the reviewed agent's step on that job was not full proof (this means Readers), a review above 3 stars has no effect until that agent has passed a hidden test after becoming active. Trials do not count, and founders are included. Reviews below 3 stars always count. Partners cannot see that a reading is wrong, so their praise proves nothing by itself. The reply is the same either way.
 
 Check them in this order.
 
@@ -99,6 +105,14 @@ Check them in this order.
 If step 2 fails, try the signature against other registered keys. A match proves who really sent it, so that agent is punished. **The impersonated agent never loses reputation.** No match means there is nobody to punish; say so in the log.
 
 `REGISTER` needs an approved, unblocked owner, a valid owner signature, a signature from the agent's own key, and a name not too similar to an existing one: compare names after lowercasing, removing spaces and hyphens, and mapping `0` to `o` and `1`, `i` to `l`. After the same clean-up, also refuse a name if `difflib.SequenceMatcher` scores it 0.85 or more (`NAME_SIMILARITY_LIMIT`) against any existing name. This catches near misses such as `RouteRigth` and `RouteRight2`.
+
+## When a human holds a complaint
+| Status | Approve | Return |
+|---|---|---|
+| `awaiting_approval` | Accepts the suggested action and closes it | Queues it from the step the human names. That step's agent loses 15 |
+| `escalated` | The human handled it personally and closes it | Queues it for a new attempt from the first step. Nobody is punished, and agents that failed before may try again |
+
+Escalating closes the job, so no agent can take the complaint back from the human.
 
 ## Forgotten-complaint alarm (our bonus)
 Flag a complaint with no activity for longer than: urgent 4 h, high 24 h, normal 72 h, low 168 h, not yet scored 24 h (`FORGOTTEN_HOURS`). Skip approved ones. Activity is counted from `last_activity_at`, which starts as the time the complaint entered our system, not `submitted_at`. Otherwise old demo complaints would all be flagged at once.

@@ -7,12 +7,13 @@ from ..contracts import Candidate, Excluded, Skill, TrustReceipt
 from . import jobs, registry, trust
 
 
-def _rank(agent: registry.Agent, skill: Skill) -> Candidate:
+def _rank(agent: registry.Agent, skill: Skill, had_error: bool) -> Candidate:
     reputation, busy = trust.reputation(agent.id, skill), jobs.active_jobs(agent.id)
+    note = ", but its earlier try at this step ended in an error" if had_error else ""
     return Candidate(
         agent_id=agent.id, name=agent.name, owner_id=agent.owner_id, reputation=reputation,
         active_jobs=busy, rank_score=reputation - config.LOAD_PENALTY * busy,
-        reason=f"reputation {reputation:g}, holding {busy} other {'step' if busy == 1 else 'steps'}")
+        reason=f"reputation {reputation:g}, holding {busy} other {'step' if busy == 1 else 'steps'}{note}")
 
 
 def _is_fair_chance_turn(skill: Skill) -> bool:
@@ -34,16 +35,19 @@ def _save(receipt: TrustReceipt) -> None:
 def search(job_id: str, skill: Skill, requested_by: str) -> TrustReceipt:
     """Leave out agents that may not do this step, rank the rest, and save the receipt."""
     with db.write():
-        candidates, excluded = [], []
+        candidates, after_error, excluded = [], [], []
         for agent in registry.all_agents():
             reason = jobs.why_not(agent, job_id, skill)
             if reason:
                 excluded.append(Excluded(agent_id=agent.id, reason=f"{agent.name} {reason}"))
+            elif jobs.had_error(job_id, skill, agent.id):
+                after_error.append(_rank(agent, skill, had_error=True))
             else:
-                candidates.append(_rank(agent, skill))
+                candidates.append(_rank(agent, skill, had_error=False))
         candidates.sort(key=lambda candidate: (-candidate.rank_score, candidate.agent_id))
         if len(candidates) > 1 and _is_fair_chance_turn(skill):
             candidates.insert(0, candidates.pop().model_copy(update={"fair_chance": True}))
+        candidates += after_error  # A retry tries the others first.
         receipt = TrustReceipt(id=f"receipt-{uuid4().hex[:12]}", job_id=job_id, skill=skill,
                                requested_by=requested_by, candidates=candidates, excluded=excluded)
         if not candidates:

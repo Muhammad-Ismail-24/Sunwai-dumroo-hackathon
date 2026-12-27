@@ -6,9 +6,9 @@ from .. import clock, config, db, eventlog
 from ..contracts import AgentStatus, NetworkReply, Review, Skill
 from . import jobs, registry
 
-# Round 2 sets this to pipeline.recall. It runs inside the transaction that suspends the agent,
-# so it must only change the database and must not start new work.
-on_suspend: Callable[[str], object] = lambda agent_id: None
+# The pipeline sets this to its recall. It gets the agent and the job that caused the suspension, if any.
+# It runs inside the transaction that suspends the agent, so it must only change the database.
+on_suspend: Callable[[str, str | None], object] = lambda agent_id, job_id: None
 
 
 def reputation(agent_id: str, skill: Skill) -> float:
@@ -68,31 +68,35 @@ def apply(agent_id: str, skill: Skill, delta: float, reason: str, job_id: str | 
         _save_change(agent_id, skill, before, after, reason, job_id)
         if after < config.REP_SUSPEND_BELOW:
             suspend(agent_id, f"Reputation for {skill.value} fell to {after:g}, "
-                              f"below {config.REP_SUSPEND_BELOW}")
+                              f"below {config.REP_SUSPEND_BELOW}", job_id)
     return after
 
 
-def suspend(agent_id: str, reason: str) -> None:
-    """Suspend an agent, block its owner from adding agents, and recall its open work."""
+def suspend(agent_id: str, reason: str, job_id: str | None = None) -> None:
+    """Suspend an agent, block its owner from adding agents, and recall its open work.
+
+    The job is the one that caused it. If that is a hidden test, the dashboard waits before showing this.
+    """
     agent = registry.get_agent(agent_id)
     if agent is None or agent.status is AgentStatus.SUSPENDED:
         return
     with db.write():
         registry.set_status(agent_id, AgentStatus.SUSPENDED)
         registry.block_owner(agent.owner_id)
-        eventlog.log("suspended", f"{agent.name} was suspended: {reason}", agent_id=agent_id)
-        on_suspend(agent_id)
+        eventlog.log("suspended", f"{agent.name} was suspended: {reason}", agent_id=agent_id,
+                     job_id=job_id)
+        on_suspend(agent_id, job_id)
 
 
-def punish_dishonesty(agent_id: str, reason: str) -> None:
+def punish_dishonesty(agent_id: str, reason: str, job_id: str | None = None) -> None:
     """Proven dishonesty: lose points on every skill and be suspended."""
     agent = registry.get_agent(agent_id)
     if agent is None:
         raise ValueError(f"{agent_id} is not registered")
     with db.write():
         for skill in agent.profile.skills:
-            apply(agent_id, skill, config.REP_DISHONEST, reason)
-        suspend(agent_id, reason)
+            apply(agent_id, skill, config.REP_DISHONEST, reason, job_id)
+        suspend(agent_id, reason, job_id)
 
 
 def settle_check(agent_id: str, skill: Skill, passed: bool, full_proof: bool, is_test: bool,
@@ -102,19 +106,19 @@ def settle_check(agent_id: str, skill: Skill, passed: bool, full_proof: bool, is
         apply(agent_id, skill, config.REP_FAIL, f"Failed a check. {reason}", job_id)
     elif is_test:
         apply(agent_id, skill, config.REP_TEST_PASS, f"Passed a hidden test. {reason}", job_id)
-        _count_trial(agent_id)
+        _count_trial(agent_id, job_id)
     elif full_proof:
         apply(agent_id, skill, config.REP_ROUTINE_PASS, f"Passed a routine check. {reason}", job_id)
 
 
-def _count_trial(agent_id: str) -> None:
+def _count_trial(agent_id: str, job_id: str) -> None:
     """Count a pass for a newcomer, and make it active after enough of them."""
     if registry.get_agent(agent_id).status is not AgentStatus.PROBATION:
         return
     if registry.add_trial_pass(agent_id) >= config.TRIALS_NEEDED:
         registry.set_status(agent_id, AgentStatus.ACTIVE)
         eventlog.log("registered", f"{agent_id} passed {config.TRIALS_NEEDED} trials and is now active",
-                     agent_id=agent_id)
+                     agent_id=agent_id, job_id=job_id)
 
 
 # Reviews
@@ -150,9 +154,17 @@ def _same_owner(first_id: str, second_id: str) -> bool:
 
 def _punish_review(review: Review, reason: str) -> None:
     """Punish the reviewer, and the subject only when both have the same owner."""
-    punish_dishonesty(review.reviewer_id, f"Fake review. {reason}")
+    punish_dishonesty(review.reviewer_id, f"Fake review. {reason}", review.job_id)
     if review.subject_id != review.reviewer_id and _same_owner(review.reviewer_id, review.subject_id):
-        punish_dishonesty(review.subject_id, f"Fake review from an agent with the same owner. {reason}")
+        punish_dishonesty(review.subject_id, f"Fake review from an agent with the same owner. {reason}",
+                          review.job_id)
+
+
+def _is_unearned_praise(review: Review) -> bool:
+    """True if the work was not fully checked and the agent has no passed hidden test since its trials."""
+    if review.stars <= config.REVIEW_NEUTRAL_STARS or jobs.was_fully_checked(review.job_id, review.subject_id):
+        return False
+    return jobs.tests_passed(review.subject_id) <= registry.get_agent(review.subject_id).trials_passed
 
 
 def _review_effect(review: Review, workers: dict[str, Skill]) -> float:
@@ -170,7 +182,8 @@ def _count_review(review: Review) -> None:
     workers = jobs.verified_workers(review.job_id)
     skill = workers[review.subject_id]
     before = reputation(review.subject_id, skill)
-    effect = _review_effect(review, workers)
+    is_unearned = _is_unearned_praise(review)
+    effect = 0 if is_unearned else _review_effect(review, workers)
     after = before
     if effect:
         after = apply(review.subject_id, skill, effect,
@@ -184,7 +197,8 @@ def _count_review(review: Review) -> None:
             "VALUES (?, ?, ?, ?, ?, ?, ?)",
             (review.job_id, review.reviewer_id, review.subject_id, review.stars, review.comment,
              after - before, clock.now().isoformat()))
-    eventlog.log("review", f"{review.reviewer_id} gave {review.subject_id} {review.stars} stars",
+    note = ". It has no effect until that agent passes a hidden test on active duty" if is_unearned else ""
+    eventlog.log("review", f"{review.reviewer_id} gave {review.subject_id} {review.stars} stars{note}",
                  agent_id=review.reviewer_id, job_id=review.job_id,
                  data={"subject_id": review.subject_id, "effect": after - before})
 
@@ -205,4 +219,5 @@ def record_review(review: Review) -> NetworkReply:
     if seen:
         return NetworkReply(ok=False, reason="You have already reviewed this agent for this job.")
     _count_review(review)
-    return NetworkReply(ok=True, reason="Review counted.")
+    # The same words whether it had an effect or not, so nobody learns who has passed a hidden test.
+    return NetworkReply(ok=True, reason="Review received.")

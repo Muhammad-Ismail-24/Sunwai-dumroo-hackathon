@@ -77,6 +77,27 @@ def open_job(complaint_id: str, is_test: bool = False) -> str:
     return job_id
 
 
+def unfinished_job(complaint_id: str) -> str:
+    """The job already open for a complaint, or a new one."""
+    row = _one("SELECT id FROM jobs WHERE complaint_id = ? AND is_test = 0 AND status = ?",
+               complaint_id, IN_PROGRESS)
+    return row["id"] if row else open_job(complaint_id)
+
+
+def close_job(job_id: str) -> None:
+    """Close a job, so that no agent can do anything more on it."""
+    with db.write() as connection:
+        connection.execute("UPDATE jobs SET status = ?, finished_at = ? WHERE id = ?",
+                           (FINISHED, clock.now().isoformat(), job_id))
+
+
+def close_tests() -> None:
+    """Close hidden tests that were left open so that nobody could spot them."""
+    with db.write() as connection:
+        connection.execute("UPDATE jobs SET status = ?, finished_at = ? WHERE is_test = 1 AND status = ?",
+                           (FINISHED, clock.now().isoformat(), IN_PROGRESS))
+
+
 def get_job(job_id: str) -> sqlite3.Row | None:
     """Look up one job."""
     return _one("SELECT * FROM jobs WHERE id = ?", job_id)
@@ -98,6 +119,32 @@ def is_leading(job_id: str, agent_id: str) -> bool:
     job, step = get_job(job_id), _live_step(job_id, Skill.READ)
     return (job is not None and job["status"] == IN_PROGRESS
             and step is not None and step["agent_id"] == agent_id)
+
+
+def is_accepted(job_id: str, skill: Skill) -> bool:
+    """True if the work for this skill was checked and accepted."""
+    step = _live_step(job_id, skill)
+    return step is not None and step["status"] == StepStatus.VERIFIED.value
+
+
+def had_error(job_id: str, skill: Skill, agent_id: str) -> bool:
+    """True if this agent already tried this step and its tools failed."""
+    return _one("SELECT 1 FROM steps WHERE job_id = ? AND skill = ? AND agent_id = ? "
+                "AND status = 'error'", job_id, skill.value, agent_id) is not None
+
+
+def was_fully_checked(job_id: str, agent_id: str) -> bool:
+    """True if the check on this agent's accepted step proves the work right, not just plausible."""
+    row = _one("SELECT check_json FROM steps WHERE job_id = ? AND agent_id = ? AND status = 'verified'",
+               job_id, agent_id)
+    return CheckResult.model_validate_json(row["check_json"]).full_proof
+
+
+def tests_passed(agent_id: str) -> int:
+    """How many hidden tests an agent has passed, counting its trials."""
+    return _one("SELECT COUNT(*) AS total FROM steps JOIN jobs ON jobs.id = steps.job_id "
+                "WHERE jobs.is_test = 1 AND steps.agent_id = ? AND steps.status = 'verified'",
+                agent_id)["total"]
 
 
 def is_working_on(job_id: str, agent_id: str) -> bool:
@@ -267,3 +314,24 @@ def save_accepted(task: Task, result: BaseModel, needs_human: bool) -> None:
             if not job["is_test"]:
                 connection.execute("UPDATE complaints SET status = ? WHERE id = ?",
                                    (ComplaintStatus.AWAITING_APPROVAL.value, job["complaint_id"]))
+
+
+def take_back(job_id: str, skill: Skill, status: StepStatus = StepStatus.RECALLED) -> None:
+    """Undo a step and everything built on it, then put the complaint back in the queue.
+
+    The step itself gets the given status. Later steps are always marked recalled.
+    """
+    skills = list(Skill)
+    undone = skills[skills.index(skill):]
+    now = clock.now().isoformat()
+    with db.write() as connection:
+        for each in undone:
+            connection.execute(
+                "UPDATE steps SET status = ? WHERE job_id = ? AND skill = ? "
+                "AND status IN ('assigned', 'verified')",
+                ((status if each is skill else StepStatus.RECALLED).value, job_id, each.value))
+        connection.execute("UPDATE jobs SET status = ?, finished_at = NULL WHERE id = ?",
+                           (IN_PROGRESS, job_id))
+        cleared = ", ".join(f"{_RESULT_COLUMN[each]} = NULL" for each in undone)
+        connection.execute(f"UPDATE complaints SET {cleared}, status = ?, last_activity_at = ? WHERE id = ?",
+                           (ComplaintStatus.NEW.value, now, get_job(job_id)["complaint_id"]))

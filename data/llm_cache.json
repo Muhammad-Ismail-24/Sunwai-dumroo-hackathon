@@ -1,4 +1,13 @@
 {
+  "06bb317ba9076e6f73f1e16cd71f541e8da4b95806ecfbc7e15af825a7e78d5b": {
+    "category": "exam",
+    "deadline_hours": 20,
+    "evidence": "The sample paper has an orange border that prints badly.",
+    "life_or_safety_risk": false,
+    "people_affected": 30,
+    "property_risk": false,
+    "summary": "The sample paper has an orange border that prints poorly and 30 students must submit printed copies in 20 hours."
+  },
   "06c96f601c101360c84b396716b200550349fac7585b0cc2b2c8b01bf435a6de": {
     "category": "exam",
     "deadline_hours": null,
@@ -551,6 +560,9 @@
     "property_risk": false,
     "summary": "The user wants the library login button color changed from blue to green."
   },
+  "7f387710f452bec32886002c4c76c007b642ab72a0854b03db0beec2e258e0d0": {
+    "action": "Inspect the formatting of the sample paper border and check printing settings to resolve the print quality issue before the submission deadline."
+  },
   "7f5a59b685bcc26a7b7f54a128c66568a64cfb1594aa24e3769f4f96f7d19bfe": {
     "action": "Review the exam handbook and add bookmarks to the section on resit rules."
   },
@@ -608,6 +620,9 @@
   "85023ca386384d845e74a4462dd25d9c8995945c2c905a8c3961fd021faf0a48": {
     "action": "Check the official module handbook to confirm the current allowed calculator list for the practical."
   },
+  "8c8eda869da81b301021fdd24c64b7da19fd1ff5c1c494d565df2819eac94f5f": {
+    "action": "Review the fee receipt heading to verify the error and prepare a corrected version for submission."
+  },
   "8e7e4c9a46d9e6e766dd3cf60331431ffaffacda81ab12d18a3595e0140ebeb0": {
     "action": "Verify the correct link for the current specimen paper and update the web resource."
   },
@@ -661,6 +676,15 @@
   },
   "9a2fefa3116ddf256c2f8fc4dc6b3953088a1f87a70e3b1311e596c67080d725": {
     "action": "Review the current link structure for the public exam calendar and the revision calendar to determine if a direct link to the exam page can be provided."
+  },
+  "9b6d2240e75220cd7cc7bd403bcb7ea86160c178379ba05a109d48f2969bb0be": {
+    "category": "fees",
+    "deadline_hours": 30,
+    "evidence": "The fee receipt heading is wrong, and 12 of us have to submit these receipts in 30 hours.",
+    "life_or_safety_risk": false,
+    "people_affected": 12,
+    "property_risk": false,
+    "summary": "The fee receipt heading is incorrect and affects 12 students who must submit them within 30 hours."
   },
   "9c9ab6e56bd6dc26c1a319bde9d33f1e07329ede25167dd369ef1f2dae5239fb": {
     "action": "Review the recent staffing schedule for the back gate and exam hall duty to verify security coverage."
@@ -871,6 +895,15 @@
     "people_affected": 120,
     "property_risk": false,
     "summary": "Grades for 120 students are showing as blank in the exam portal despite being uploaded."
+  },
+  "cc01b98a7b30bbbec45550b8c752f3ffabcf32abb926c4fb436fbc82183fcc77": {
+    "category": "fees",
+    "deadline_hours": 30,
+    "evidence": "The fee receipt heading is wrong, and 12 of us have to submit these receipts in 30 hours.",
+    "life_or_safety_risk": false,
+    "people_affected": 12,
+    "property_risk": false,
+    "summary": "Twelve students have incorrect fee receipts and need to submit them within 30 hours."
   },
   "cc701f265dd81d6853990712f649a84ac956b2842cde01a6c2238dd13f32c0a5": {
     "action": "Secure the area and notify responsible staff promptly about the gas smell."
@@ -1108,6 +1141,15 @@
   },
   "fb018a341ca0075b7e875226ed02d7d761611e4aa1f786ec2b718544da945fb3": {
     "action": "Secure the area immediately and notify facilities staff about the live electrical hazard."
+  },
+  "ff062933324171a6880bce82d1ae9af63f4b7126965b989b35d65536524e22fe": {
+    "category": "exam",
+    "deadline_hours": 20,
+    "evidence": "30 of us must hand in our printed copies in 20 hours.",
+    "life_or_safety_risk": false,
+    "people_affected": 30,
+    "property_risk": false,
+    "summary": "The sample paper has a border that prints poorly and 30 students must submit their printed copies in 20 hours."
   },
   "ffd472499a1b5efacf54bbb84539b20643cf33766faee3c976009bdecc9832ba": {
     "action": "Check the CSS styling of the library login button to verify its color."

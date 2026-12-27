@@ -214,7 +214,14 @@ class Network:
             raise Rejected("You can only post reviews in your own name.")
         return trust.record_review(review)
 
+    def _job_of(self, envelope: Envelope) -> str | None:
+        """The real job a refused message was about, so the dashboard can hide it if it is a test."""
+        step_id, job_id = envelope.payload.get("step_id"), envelope.payload.get("job_id")
+        step = jobs.get_step(step_id) if isinstance(step_id, str) else None
+        job = jobs.get_job(job_id) if isinstance(job_id, str) else None
+        return step["job_id"] if step else job["id"] if job else None
+
     def _log_rejection(self, envelope: Envelope, reason: str, known_sender: str | None) -> None:
         """Name an agent only when we are sure it sent the message."""
-        eventlog.log("rejected_message", reason, agent_id=known_sender,
+        eventlog.log("rejected_message", reason, agent_id=known_sender, job_id=self._job_of(envelope),
                      data={"claimed_sender": envelope.sender_id, "type": envelope.type.value})

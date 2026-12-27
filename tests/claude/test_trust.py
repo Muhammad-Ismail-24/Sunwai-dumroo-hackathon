@@ -2,7 +2,7 @@
 
 import pytest
 
-from trust_world import WIRE_FACTS
+from trust_world import FEE_FACTS, FEE_TEXT, WIRE_FACTS
 from sunwai import db
 from sunwai.contracts import Review, Skill
 from sunwai.network import jobs, registry, trust
@@ -83,7 +83,7 @@ def test_suspension_blocks_the_owner_until_the_admin_clears_it(world) -> None:
 
 def test_suspension_calls_the_recall_hook_once(world, monkeypatch) -> None:
     recalled = []
-    monkeypatch.setattr(trust, "on_suspend", recalled.append)
+    monkeypatch.setattr(trust, "on_suspend", lambda agent_id, job_id: recalled.append(agent_id))
     agent = world.agent("ReadFast")
     trust.punish_dishonesty(agent.agent_id, "Lied")
     trust.punish_dishonesty(agent.agent_id, "Lied again")
@@ -261,3 +261,55 @@ def test_reviewing_a_finished_hidden_test_looks_ordinary(world, team) -> None:
     real = world.finished_job(*team)
     hidden = world.finished_job(*team, truth=WIRE_FACTS)
     assert review(team[0], team[2], real) == review(team[0], team[2], hidden)
+
+
+# Praise must be earned
+
+def pass_a_test(world, reader) -> None:
+    job_id = world.job(FEE_TEXT, truth=FEE_FACTS)
+    assert reader.submit(jobs.assign_step(job_id, Skill.READ, reader.agent_id), FEE_FACTS).ok
+    jobs.close_tests()
+
+
+def test_praise_for_a_reader_waits_for_a_hidden_test_even_for_a_founder(world, team) -> None:
+    before = world.rep(team[0])
+    assert review(team[1], team[0], world.finished_job(*team)).ok
+    assert world.rep(team[0]) == before
+    assert "no effect" in world.events("review")[-1]["reason"]
+    pass_a_test(world, team[0])
+    before = world.rep(team[0])
+    assert review(team[1], team[0], world.finished_job(*team)).ok
+    assert world.rep(team[0]) > before
+
+
+def test_trials_during_probation_do_not_earn_praise(world, team) -> None:
+    sleeper = world.agent("Sleeper", founder=False)
+    for _ in range(3):
+        pass_a_test(world, sleeper)
+    assert world.status(sleeper) == "active" and world.rep(sleeper) == 39
+    review(team[1], sleeper, world.finished_job(sleeper, team[1], team[2]))
+    assert world.rep(sleeper) == 39
+    pass_a_test(world, sleeper)
+    review(team[1], sleeper, world.finished_job(sleeper, team[1], team[2]))
+    assert world.rep(sleeper) > 42
+
+
+@pytest.mark.parametrize("stars", [1, 2])
+def test_criticism_of_a_reader_always_counts(world, team, stars) -> None:
+    before = world.rep(team[0])
+    review(team[1], team[0], world.finished_job(*team), stars)
+    assert world.rep(team[0]) < before
+
+
+def test_praise_for_fully_checked_work_still_counts(world, team) -> None:
+    job_id = world.finished_job(*team)
+    before = world.rep(team[1], Skill.PRIORITISE), world.rep(team[2], Skill.RESOLVE)
+    review(team[0], team[1], job_id)
+    review(team[0], team[2], job_id)
+    assert world.rep(team[1], Skill.PRIORITISE) > before[0] and world.rep(team[2], Skill.RESOLVE) > before[1]
+
+
+def test_the_reply_does_not_say_whether_praise_counted(world, team) -> None:
+    unearned = review(team[1], team[0], world.finished_job(*team))
+    pass_a_test(world, team[0])
+    assert review(team[1], team[0], world.finished_job(*team)) == unearned
