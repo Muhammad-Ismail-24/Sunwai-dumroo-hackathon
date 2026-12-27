@@ -1,5 +1,6 @@
 """Verify caching and the mocked Google Gen AI request path."""
 
+from importlib import import_module
 from unittest.mock import MagicMock
 
 import pytest
@@ -90,4 +91,25 @@ def test_exhausted_retries_report_status_without_api_key(
     with pytest.raises(llm.LLMError, match=r"HTTP 500") as error:
         llm.ask_json("prompt", _Answer, "test")
     assert "fake-api-key" not in str(error.value)
+    assert model.call_count == 3 * len(config.LLM_MODELS)
+
+
+@pytest.fixture(params=["httpx", "httpx2"])
+def timeout(request: pytest.FixtureRequest) -> Exception:
+    """The error for a lost connection. Older google-genai versions use httpx, newer ones httpx2."""
+    if request.param == "httpx2":
+        pytest.importorskip("httpx2")
+    return import_module(request.param).ReadTimeout("synthetic timeout")
+
+
+def test_timeout_is_retried(model: MagicMock, clock, timeout: Exception) -> None:
+    model.side_effect = [timeout, model.return_value]
+    assert llm.ask_json("prompt", _Answer, "test").answer == "first"
+    assert clock.waits == [1]
+
+
+def test_endless_timeouts_raise_llm_error(model: MagicMock, timeout: Exception) -> None:
+    model.side_effect = timeout
+    with pytest.raises(llm.LLMError, match="lost the connection"):
+        llm.ask_json("prompt", _Answer, "test")
     assert model.call_count == 3 * len(config.LLM_MODELS)

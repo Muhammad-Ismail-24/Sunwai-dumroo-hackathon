@@ -173,11 +173,13 @@ class Network:
         missing = registry.missing_permission(sender, skill)
         if missing:
             raise Rejected(f"You do not have the permission '{missing.value}'.")
+        if step["status"] == StepStatus.DISCARDED.value:  # Pressing STOP discards every open step.
+            return NetworkReply(ok=False, reason="A human stopped all work. The result was discarded.")
         if step["status"] != StepStatus.ASSIGNED.value:
             raise Rejected("This step is already closed.")
-        if jobs.is_stopped():
+        if jobs.is_stopped():  # Given out just as STOP was pressed.
             jobs.close_step(step["id"], StepStatus.DISCARDED)
-            return NetworkReply(ok=False, reason="All work is stopped by a human. The result was discarded.")
+            return NetworkReply(ok=False, reason="A human stopped all work. The result was discarded.")
         result = _RESULT_MODEL[skill].model_validate(request.result)
         self._judge(sender, jobs.build_task(step["id"]), result)
         # The same words for a pass, a fail, a real complaint and a hidden test.

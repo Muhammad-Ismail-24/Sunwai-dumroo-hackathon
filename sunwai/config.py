@@ -31,6 +31,8 @@ LLM_RATE_LIMIT_WAIT = 60  # Seconds, when Google does not say how long.
 LLM_RATE_LIMIT_RETRIES = 3
 
 SEED = 42
+PACE = 0.0  # Seconds to wait before each step of the live demo. A pause only; it changes no result.
+SERVE_PACE = 0.4  # What `serve` uses unless told otherwise, so that people can follow the map.
 MAX_RETRIES = 2
 
 P_SAFETY = 50

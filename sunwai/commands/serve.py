@@ -1,10 +1,10 @@
 """Serve the Sunwai dashboard on the local machine."""
 
-from argparse import Namespace, _SubParsersAction
+from argparse import ArgumentTypeError, Namespace, _SubParsersAction
 
 import uvicorn
 
-from .. import db
+from .. import config, db
 from ..api import create_app
 from ..services import real_services
 
@@ -23,13 +23,27 @@ def _database_empty() -> bool:
     ).fetchone() is None
 
 
+def _seconds(text: str) -> float:
+    seconds = float(text)
+    if not 0 <= seconds <= 60:
+        raise ArgumentTypeError("the pace must be 0 or more seconds, and at most 60")
+    return seconds
+
+
 def _serve(args: Namespace) -> None:
     services = real_services()
     if _database_empty():
         services.reset_demo()
-    uvicorn.run(create_app(services), host="127.0.0.1", port=8000)
+    config.PACE = args.pace
+    try:
+        uvicorn.run(create_app(services), host="127.0.0.1", port=8000)
+    finally:
+        config.PACE = 0
 
 
 def add_commands(subparsers: _SubParsersAction) -> None:
     """Register the local dashboard server command."""
-    subparsers.add_parser("serve", help="Serve the Sunwai dashboard locally").set_defaults(func=_serve)
+    command = subparsers.add_parser("serve", help="Serve the Sunwai dashboard locally")
+    command.add_argument("--pace", type=_seconds, default=config.SERVE_PACE,
+                         help="Seconds to wait before each step, so people can follow (default: %(default)s)")
+    command.set_defaults(func=_serve)

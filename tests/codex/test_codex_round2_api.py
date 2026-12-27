@@ -138,7 +138,10 @@ def test_state_shape_score_sort_and_real_complaint_detail(api_client) -> None:
     eventlog.log("assigned", "An agent was assigned", job_id="regular")
 
     state = client.get("/api/state").json()
-    assert set(state) == {"stopped", "running", "llm_mode", "now", "agents", "complaints", "counts", "last_event_id"}
+    required = {"stopped", "running", "llm_mode", "now", "agents", "complaints", "counts", "last_event_id"}
+    assert set(state) in (required, required | {"pace"})
+    if "pace" in state:
+        assert state["pace"] >= 0
     assert state["llm_mode"] == "offline" and state["now"].endswith("Z")
     assert state["stopped"] is state["running"] is False
     assert state["counts"] == {"new": 2, "in_progress": 0, "awaiting_approval": 1, "approved": 0, "escalated": 0}

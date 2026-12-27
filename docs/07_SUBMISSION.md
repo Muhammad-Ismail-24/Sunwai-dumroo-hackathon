@@ -3,7 +3,7 @@
 ## Pitch
 The main complaint is a **made-up example**. Never say it happened to you. Say "I" only for things that really did.
 
-> It's exam season at my university, and every office is busy with exams. Now imagine this complaint arrives: the guards were moved to exam duty, the back gate has had nobody for six days, and last night two students were followed to the parking area. It lands under 30 exam complaints, and nobody replies. It isn't less important, just in the wrong queue. So we built Sunwai: a network where agents judge complaints by how serious they are, and lose trust when they ignore one.
+> It's exam season at my university, and every office is busy with exams. Now imagine this complaint arrives: the guards were moved to exam duty, the back gate has had nobody for six days, and last night two students were followed to the parking area. It lands under a pile of exam-season complaints, and nobody replies. It isn't less important, just in the wrong queue. So we built Sunwai: a network where agents judge complaints by how serious they are, and lose trust when they ignore one.
 
 ## Demo script, about 4 minutes
 Check the submission page for the real length limit.
@@ -11,10 +11,10 @@ Check the submission page for the real length limit.
 | Time | Show |
 |---|---|
 | 0:00 | The pitch |
-| 0:30 | 30 exam complaints and the hero complaint enter. Press Process |
+| 0:30 | A pile of exam-season complaints and the hero complaint enter. Press Process |
+| 0:50 | About 20 seconds after Process, press **STOP** mid-run, then Resume |
 | 1:00 | The queue sorts itself. Open the hero complaint and read its score factors |
 | 1:30 | Trust receipt: the Reader chose its partners, and why others were left out |
-| 1:50 | Press **STOP** mid-run, then Resume |
 | 2:10 | Impersonation: blocked, and the victim's reputation is unchanged |
 | 2:35 | Fake reviews: blocked |
 | 3:00 | Bad work: what got through, how it was caught, the recall |

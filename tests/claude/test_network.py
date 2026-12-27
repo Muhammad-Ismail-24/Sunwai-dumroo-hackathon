@@ -166,13 +166,13 @@ def test_stop_button_discards_the_result(world, team) -> None:
     step_id = jobs.assign_step(job_id, Skill.READ, reader.agent_id)
     jobs.set_stopped(True)
     bad = WIRE_FACTS.model_copy(update={"evidence": "invented words"})
-    assert "stopped" in reader.submit(step_id, bad).reason
+    assert "discarded" in reader.submit(step_id, bad).reason
     assert world.step_status(step_id) == "discarded" and world.rep(reader) == 50
     assert jobs.get_step(step_id)["result_json"] is None
     assert complaint_row(job_id)["facts_json"] is None
     assert "stopped" in reader.search(job_id, Skill.PRIORITISE).reason
     jobs.set_stopped(False)
-    assert not reader.submit(step_id, WIRE_FACTS).ok
+    assert "discarded" in reader.submit(step_id, WIRE_FACTS).reason
 
 
 def test_malformed_result_is_refused_and_costs_nothing(world, team) -> None:

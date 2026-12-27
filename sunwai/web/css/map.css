@@ -1,0 +1,126 @@
+.map { position: relative; border: 1px solid var(--line); background: var(--panel); }
+.scene svg { display: block; width: 100%; user-select: none; }
+.scene text { font-family: system-ui, "Segoe UI", sans-serif; fill: var(--ink); }
+
+/* The rooms */
+.desk { fill: #edf4f1; }
+.scene .desk-title { font: 700 17px var(--serif); }
+.desk-title, .desk-note { paint-order: stroke; stroke: #edf4f1; stroke-width: 5px; stroke-linejoin: round; }
+.desk-note { font-size: 12.5px; text-anchor: end; fill: var(--soft) !important; }
+
+/* Agents */
+.agent { cursor: pointer; outline: none; }
+.agent .face { fill: var(--paper); }
+.agent .track { fill: none; stroke: #d3ded9; stroke-width: 6; }
+.agent .ring { fill: none; stroke: var(--ink); stroke-width: 6; transition: stroke-dasharray 400ms ease-out; }
+.agent .limit { stroke: var(--red); stroke-width: 2.5; }
+.agent .score { font-size: 21px; font-weight: 700; text-anchor: middle; }
+.agent .name { font-size: 14px; font-weight: 700; text-anchor: middle; }
+.agent .owner { font-size: 12px; fill: var(--soft); text-anchor: middle; }
+.agent .halo { fill: none; stroke: var(--blue); stroke-width: 2.5; opacity: 0; }
+.agent.holding .halo { opacity: 1; }
+.agent:focus-visible .halo { opacity: 1; stroke-width: 5; }
+.agent .bar, .agent .bar-word { visibility: hidden; }
+.agent .bar-word { fill: #fff; font-size: 12.5px; font-weight: 700; text-anchor: middle; }
+.agent.low .ring { stroke: var(--red); }
+.agent.suspended .face, .agent.paused .face { fill: #dce2df; }
+.agent.suspended .ring, .agent.paused .ring { stroke: #8b9993; }
+.agent.suspended .score, .agent.paused .score,
+.agent.suspended .name, .agent.paused .name { fill: #59685f; }
+.agent.suspended .bar, .agent.suspended .bar-word,
+.agent.paused .bar, .agent.paused .bar-word { visibility: visible; }
+.agent.suspended .bar { fill: var(--red); }
+.agent.paused .bar { fill: var(--ink); }
+
+/* Discovery */
+.link { fill: none; stroke: var(--blue); stroke-width: 1.5; }
+.link.chosen { stroke-width: 3.5; }
+.link.left-out { stroke: #7a8a83; stroke-dasharray: 4 5; }
+.link-note { font-size: 12.5px; text-anchor: middle; paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+.link-note.chosen { fill: var(--blue) !important; font-weight: 700; }
+.link-note.left-out { fill: var(--soft) !important; }
+
+/* Paper slips */
+.slip .paper, .sheet .paper { fill: var(--paper); stroke: #7d8d86; stroke-width: 1; }
+.slip .fold { fill: #dbe4e0; stroke: #7d8d86; stroke-width: 1; }
+.slip .writing { stroke: #a9b7b1; stroke-width: 2.5; }
+.slip .points { font-size: 23px; font-weight: 700; }
+.slip .word { font-size: 12.5px; font-weight: 700; }
+.slip .about { font-size: 12px; }
+.slips .slip, .sheet { cursor: pointer; }
+.edge { fill: #a9b7b1; }
+.level-high .edge { fill: var(--ink); }
+.level-normal .edge { fill: #6c8279; }
+.level-low .edge { fill: #b9c7c1; }
+
+/* Urgent is the only solid red paper, so it stands out while it moves and after it lands. */
+.level-urgent .paper { fill: var(--red); stroke: #7c1512; }
+.level-urgent .edge { fill: #7c1512; }
+.level-urgent .fold { fill: #e58d89; stroke: #7c1512; }
+.scene .level-urgent text { fill: #fff; }
+.scene .pile-name.level-urgent { fill: var(--red); }
+.ripple { fill: none; stroke: var(--red); stroke-width: 3; }
+.flag { fill: var(--amber); stroke: var(--amber-ink); stroke-width: 0.8; }
+.stamp rect { fill: var(--paper); stroke: #1d5c46; stroke-width: 2; }
+.scene .stamp text { font: 700 12px var(--serif); fill: #1d5c46; text-anchor: middle; }
+.stamp.rejected rect { stroke: var(--red); }
+.scene .stamp.rejected text { fill: var(--red); }
+
+.pile-name { font-size: 13.5px; font-weight: 700; }
+.pile-count { font-size: 13.5px; font-weight: 700; text-anchor: end; }
+.split-text { font-size: 13px; font-weight: 600; }
+.split-exam { fill: #6c8279; }
+.split-other { fill: #cddad4; }
+.tray-count { font-size: 14px; font-weight: 700; text-anchor: middle; }
+.small-note { font-size: 12.5px; fill: var(--soft) !important; }
+
+.rise { font-size: 17px; font-weight: 700; paint-order: stroke; stroke: var(--panel); stroke-width: 5px; }
+.rise .why { font-size: 12px; }
+.rise.up text { fill: #1d5c46 !important; }
+.rise.down text { fill: var(--red) !important; }
+
+/* Stopped */
+.stopped-band {
+  position: absolute;
+  inset: -1px -1px auto;
+  min-height: 38px;
+  padding: 7px 16px;
+  background: var(--red);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+.map.stopped { background: #f1f1f0; }
+.map.stopped .scene { opacity: 0.55; filter: saturate(0.35); }
+
+/* What just happened, in words */
+.caption { display: flex; align-items: center; gap: 24px; min-height: 46px; margin-bottom: 8px; }
+.caption-text { flex: 1; min-width: 0; }
+.caption-title, .caption-reason { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caption-title { font-size: 16px; font-weight: 600; }
+.caption-title:empty { display: none; }
+.caption-reason { color: var(--soft); }
+.run-status { font-weight: 600; text-align: right; }
+@media (max-width: 700px) {
+  .caption { display: block; min-height: 92px; }
+  .caption-reason { white-space: normal; }
+  .run-status { text-align: left; }
+}
+
+/* Agent details */
+.agent-card {
+  position: absolute;
+  z-index: 3;
+  width: 268px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--soft);
+  border-radius: 3px;
+  background: var(--paper);
+}
+.agent-card h3 { font: 700 18px var(--serif); }
+.agent-card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 10px 0 14px; font-size: 13.5px; }
+.agent-card dt { color: var(--soft); }
+.agent-card dd { margin: 0; }
+.agent-card .row { display: flex; gap: 8px; }
+.agent-card .error { margin-top: 8px; color: var(--red); font-size: 13.5px; }

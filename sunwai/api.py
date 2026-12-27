@@ -2,6 +2,7 @@
 
 import json
 import logging
+import mimetypes
 import sqlite3
 from collections import Counter, defaultdict
 from collections.abc import Iterator
@@ -205,6 +206,7 @@ def _state(services: Services, worker: _RunWorker) -> dict[str, Any]:
             "stopped": services.is_stopped(),
             "running": worker.running(),
             "llm_mode": config.LLM_MODE,
+            "pace": config.PACE,
             "now": now.isoformat().replace("+00:00", "Z"),
             "agents": _agent_states(connection),
             "complaints": complaints,
@@ -394,6 +396,21 @@ def _error_handlers(app: FastAPI) -> None:
         return JSONResponse({"detail": "Internal server error"}, 500)
 
 
+class _WebFiles(StaticFiles):
+    """The dashboard files. The browser checks for a newer copy each time."""
+
+    def file_response(self, *args: Any, **kwargs: Any) -> Response:
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
+def _set_web_types() -> None:
+    """Windows can give .js files the wrong type, and then browsers refuse to run them."""
+    mimetypes.add_type("text/javascript", ".js")
+    mimetypes.add_type("text/css", ".css")
+
+
 def create_app(services: Services | None = None) -> FastAPI:
     """Create the dashboard API with real or explicitly supplied operations."""
     services = real_services() if services is None else services
@@ -413,5 +430,6 @@ def create_app(services: Services | None = None) -> FastAPI:
         return PlainTextResponse("The Sunwai dashboard is coming soon.")
 
     if config.WEB_DIR.is_dir():
-        app.mount("/", StaticFiles(directory=config.WEB_DIR), name="dashboard")
+        _set_web_types()
+        app.mount("/", _WebFiles(directory=config.WEB_DIR), name="dashboard")
     return app

@@ -6,6 +6,8 @@ import re
 import time
 from collections import Counter
 from collections.abc import Callable
+from importlib import import_module
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -22,6 +24,10 @@ from .contracts import Category, Facts
 _Model = TypeVar("_Model", bound=BaseModel)
 _cache_lock = Lock()
 _request_lock = Lock()
+
+# Older google-genai versions send requests with httpx, newer ones with httpx2.
+_CONNECTION_ERRORS = tuple(import_module(name).TransportError
+                           for name in ("httpx", "httpx2") if find_spec(name))
 
 # What this run has learned about each model. Restarting the program forgets it.
 _next_turn: dict[str, float] = {}
@@ -153,7 +159,7 @@ def _ask_model(client: genai.Client, model: str, requests_per_minute: int, promp
         _wait_turn(model, requests_per_minute)
         try:
             return client.models.generate_content(model=model, contents=prompt, config=request).text or ""
-        except (errors.APIError, httpx.TransportError) as error:
+        except (errors.APIError, *_CONNECTION_ERRORS) as error:
             kind = "limit" if getattr(error, "code", None) == httpx.codes.TOO_MANY_REQUESTS else "fault"
             wait = _wait_after(error, model, attempts[kind])
         attempts[kind] += 1

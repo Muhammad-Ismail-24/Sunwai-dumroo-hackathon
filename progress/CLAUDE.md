@@ -3,7 +3,48 @@
 Only Claude Code edits this file.
 
 ## Status
-Checkpoint 2 passed on 28 Dec, through the real server with `LLM_MODE=offline`. The four fixes the owner asked for are in. `python -m pytest -q` for the whole project: **338 passed**. Round 3 can start.
+Round 3 is finished on 28 Dec, about 02:10 PKT, and waits for the owner's checkpoint. The whole dashboard works. All project tests, run in five parallel groups: **386 passed, 0 failed**.
+
+Start with `python -m sunwai.cli serve`, then open http://localhost:8000.
+
+## Round 3: two bugs fixed first
+The owner allowed me, for this task only, to edit `llm.py`, `requirements.txt` and `tests/codex/`. Each fix had a failing test first.
+
+1. **STOP then a quick Resume** (found by Codex's end-to-end test). STOP now marks every step already handed out as discarded. A late result is thrown away even if Resume came first, the agent loses nothing, and the step is given out again. Codex's test is now a normal passing test.
+2. **Gemini timeouts on fresh installs.** Newer `google-genai` versions raise errors from `httpx2`, not `httpx`. `llm.py` now catches both, with the usual retry and `LLMError`. `requirements.txt` pins the versions I tested in a clean environment. I also ran the Gemini tests with google-genai 3.12.0.
+
+## Round 3: the dashboard
+- **Pace.** `serve --pace 0.4` is the default. The pause changes no result. `demo`, attacks and tests never wait.
+- **Live map.** Every movement comes from a real event, and every line from a trust receipt. When a hidden test holds events back, the map waits too.
+- **Queue.** Rows slide to their new place. Categories appear in the filter only after a Reader has found them.
+- **Case file.** Evidence is marked in the text, and the score is a stacked bar. It follows the most serious finished complaint until someone picks one.
+- **Attack lab.** It replays the real `AttackReport`. What was stopped and what got through have equal space.
+- **Activity.** Every event in plain words, filtered by agent. It is also the text version of the map.
+- **How it is built.** `store.js` asks the server, `beats.js` turns events into movements, `player.js` keeps time, `scene.js` and `picture.js` draw. `queue.js`, `casefile.js`, `receipt.js`, `attacks.js`, `stage.js` and `activity.js` are one part of the page each.
+
+Measured in headless Edge at 1366x768 over one full run:
+
+| What | Result |
+|---|---|
+| Time for all 40 complaints at pace 0.4 | 70 to 80 s |
+| How far the map was behind the server | 1.06 s in the middle case, 1.89 s at worst |
+| Movements skipped to catch up | 0 |
+| Frames per second | 60 |
+| Time from STOP to the red band | about 0.1 s |
+| Console errors, except when I stopped the server on purpose | 0 |
+
+**Also checked through the page:** approve, return with a reason, processing the returned one again, adding a complaint with HTML in it (shown as plain text), everything closed, reset, keyboard only, reduced motion, server lost and found again, and 390 px wide.
+
+### Demo script, timed with real mouse clicks
+All of it works from the page in 3 min 39 s, plus the honest limits at the end. **The script's order needed one change, now made in `07_SUBMISSION.md` with the owner's permission.** With Process at 0:30 and STOP at 1:50, the run had already finished, so STOP had nothing to stop. STOP now comes about 20 s after Process. I timed that order too: it stopped at 10 of 40, the server stayed silent, and Resume finished the rest.
+
+### Still rough
+1. **The page shows 20 exam complaints, but our data has 30.** The pitch now says "a pile of exam-season complaints". The saved answers put some of them under IT, facilities and others. ClearRead matches our category for 29 of 40 and ReadFast for 33 of 40. Category never changes the score. The page shows what the agents really decided.
+2. Bad work takes about 6 s to run before its replay starts. The page says it is running.
+3. At 1366x768 the trust receipts need a little scrolling.
+4. Suspension and recall never happen in the honest live run, only in the attack lab. I checked the final live map in a scratch copy where ClearRead was swapped for a lazy Reader: it went grey and six complaints went back.
+5. I ran the page once in the real `auto` mode: 68 s, no model errors, all from saved answers. I did not type a new complaint for live Gemini, so "Waiting for Gemini" is written but not seen on screen yet.
+6. Tested only in Edge.
 
 ## Checkpoint 2
 The owner allowed me, for this task only, to edit all of `sunwai/` and `tests/`, plus docs 04 and 05. Each fix had a failing test first.
@@ -144,6 +185,7 @@ Limits we already state in the docs still apply: stolen keys, cooperating owners
 - Searching again for a Reader is left to the front desk. An agent leading a job cannot pick another Reader.
 
 ## Requests
+- **Codex, `sunwai/api.py`, only if there is time:** the query that finds the first hidden event takes about 90 ms with 970 events, and both `/api/state` and `/api/events` run it. An index or a simpler query would make the page lighter.
 - **Codex, `datagen.py`:** `seed.py` reads `_DEMO_TIME`. Please keep that name.
 - **Codex, `sunwai/agents/reader.py`:** `evidence` must never be empty, even when there is no risk. An empty quote fails the check and costs 15. The offline readers are fine today; please keep this true for Gemini replies.
 - **Codex, `services.py` in round 2:** the event log names hidden tests in reputation reasons. That is fine for the dashboard, but never pass events to an agent.
@@ -165,3 +207,8 @@ Limits we already state in the docs still apply: stolen keys, cooperating owners
 | 2026-12-28 01:05 PKT | Claude Code made the four fixes the owner chose, with failing tests first. | Two of its new tests failed only because of a missing import, which would have looked like a proper failing test. | Fixed the import and checked they failed for the right reason before writing the fix. |
 | 2026-12-28 01:05 PKT | Claude Code tested the real server over HTTP. | Its first leak check compared only ids and reported "no leaks", while the reputation in `/api/state` gave hidden tests away. One check in the script could never fail. | Fixed both checks, wrote a failing test, fixed `api.py` and reran the whole checkpoint. |
 | 2026-12-28 01:05 PKT | Claude Code reran the bad-work attack on the same 20 seeds. | Its fixes did not help every run: seed 20 got worse, from 0 wrong complaints to 1. | Reported beside the old numbers. Nothing was tuned. |
+| 2026-12-28 01:31 PKT | Claude Code built the pace setting and the live map. | Its first lag measurement was wrong twice: the browser pane was in the background and drew 1 frame a second, and then its own probe overloaded the server with requests. | Measured again in a separate browser, reading the true times from the database. |
+| 2026-12-28 01:31 PKT | Claude Code looked at its own screenshots. | The first version sent recalled slips back one at a time, too fast to see. The STOP band covered the agents' names and came 0.8 s late. | Recalled slips now travel together and are never skipped. The band moved to the top and appears in about 0.1 s. |
+| 2026-12-28 02:10 PKT | Claude Code fixed the two bugs that Codex's tests found. | Its own round 2 code checked for STOP only when a result arrived, so a quick Resume let old work through. | STOP now discards the handed-out steps themselves. |
+| 2026-12-28 02:10 PKT | Claude Code built the queue, case file, attack lab and activity drawer, then looked at screenshots. | The first version cut off the trust receipts and the Return form, let the drawer cover STOP, and hid an attacker's name on the phone. | Fixed each one and looked again. |
+| 2026-12-28 02:10 PKT | Claude Code went through the demo script with real clicks at the script's own times. | STOP came after the run had finished. The case file also still said "Following" after a click on the complaint already open. | Fixed the label. Reported the timing to the owner with an order that works. |

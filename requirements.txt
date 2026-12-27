@@ -1,8 +1,9 @@
-fastapi
-uvicorn
-pydantic>=2
-pynacl
-google-genai
-python-dotenv
-pytest
-httpx
+# Tested together on Windows with Python 3.14. Exact versions, so every computer gets the same.
+fastapi==0.138.0
+uvicorn==0.49.0
+pydantic==2.13.4
+pynacl==1.6.2
+google-genai==2.16.0
+python-dotenv==1.2.2
+pytest==9.1.1
+httpx==0.28.1

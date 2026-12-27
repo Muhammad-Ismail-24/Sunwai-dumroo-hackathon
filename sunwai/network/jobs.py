@@ -47,8 +47,12 @@ def is_stopped() -> bool:
 
 
 def set_stopped(stopped: bool) -> None:
-    """Set the flag behind the stop button."""
-    _save_setting("stopped", "1" if stopped else "0")
+    """Set the flag behind the stop button. Stopping also discards every step still being worked on."""
+    with db.write() as connection:
+        _save_setting("stopped", "1" if stopped else "0")
+        if stopped:
+            connection.execute("UPDATE steps SET status = ?, finished_at = ? WHERE status = ?", (
+                StepStatus.DISCARDED.value, clock.now().isoformat(), StepStatus.ASSIGNED.value))
 
 
 def _save_setting(key: str, value: str) -> None:

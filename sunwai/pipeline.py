@@ -1,5 +1,7 @@
 """The front desk: moves each complaint from one agent to the next until a human has it."""
 
+from time import monotonic, sleep
+
 from . import config, db, eventlog, seed
 from .contracts import AgentStatus, Candidate, ComplaintStatus, Review, Skill, StepStatus
 from .llm import LLMError
@@ -53,11 +55,15 @@ def process(complaint_id: str) -> None:
 def _complete_step(job_id: str, skill: Skill) -> bool:
     """Get one step accepted. False means the complaint was put back or given to a human."""
     reason = f"{config.MAX_RETRIES + 1} tries at the {skill.value} step did not work"
+    tries = 0
     try:
-        for _ in range(config.MAX_RETRIES + 1):
+        while tries <= config.MAX_RETRIES:
             if jobs.is_accepted(job_id, skill) or _is_interrupted(job_id, skill):
                 break
-            _do_step(_choose_reader(job_id) if skill is Skill.READ else _ask_lead(job_id, skill))
+            step_id = _choose_reader(job_id) if skill is Skill.READ else _ask_lead(job_id, skill)
+            _do_step(step_id)
+            # A step that a human stopped is not a failed try.
+            tries += jobs.get_step(step_id)["status"] != StepStatus.DISCARDED.value
     except _Stuck as stuck:
         reason = str(stuck)
     if jobs.is_accepted(job_id, skill):
@@ -130,10 +136,31 @@ def _ask_lead(job_id: str, skill: Skill) -> str:
     raise _Stuck(f"{lead_id} could not find a partner. {reply.reason}")
 
 
+def _pause() -> None:
+    """Wait so that people can follow the live demo. Attacks use their own database and never wait."""
+    if seed._database_path() != config.DB_PATH.resolve():
+        return
+    end = monotonic() + config.PACE
+    while (left := end - monotonic()) > 0 and not jobs.is_stopped():
+        sleep(min(left, 0.05))
+
+
+def _is_called_off(step_id: str) -> bool:
+    """True if a human stopped everything, or a recall took the step back, during the pause."""
+    with db.write():
+        is_held = jobs.get_step(step_id)["status"] == StepStatus.ASSIGNED.value
+        if is_held and jobs.is_stopped():
+            jobs.close_step(step_id, StepStatus.DISCARDED)
+        return jobs.is_stopped() or not is_held
+
+
 def _do_step(step_id: str) -> None:
     """Let the agent work and send in its result. The network decides what happens to it."""
     step = jobs.get_step(step_id)
     agent_id = step["agent_id"]
+    _pause()
+    if _is_called_off(step_id):
+        return
     try:
         result = seed.session().workers[agent_id].work(jobs.build_task(step_id))
         reason = seed.session().client(agent_id).submit(step_id, result).reason

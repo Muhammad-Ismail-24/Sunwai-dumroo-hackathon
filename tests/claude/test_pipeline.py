@@ -220,6 +220,27 @@ def test_stop_during_a_step_discards_its_result_and_resume_finishes_it() -> None
     assert complaint(first)["status"] == "awaiting_approval" and reader_rep("clearread") >= 50
 
 
+def test_quick_resume_does_not_save_work_from_before_the_stop() -> None:
+    class StoppedAndResumedMidway(Reader):
+        times = 0
+
+        def work(self, task):
+            if self.times < 4:  # More often than the retries allowed: a stop is never a failed try.
+                self.times += 1
+                control.stop("A person pressed stop")
+                control.resume()
+            return super().work(task)
+
+    for name in ("clearread", "readfast"):
+        seed.session().workers[name] = StoppedAndResumedMidway("careful")
+    seed.session().random.random = lambda: 1.0
+    first = ids(1)[0]
+    pipeline.process(first)
+    statuses = [s["status"] for s in steps(first)]
+    assert statuses[:4] == ["discarded"] * 4 and statuses[-3:] == ["verified"] * 3
+    assert complaint(first)["status"] == "awaiting_approval" and reader_rep("clearread") >= 50
+
+
 # Hidden tests and trials
 
 def test_hidden_test_comes_first_and_stays_out_of_the_queue() -> None:
