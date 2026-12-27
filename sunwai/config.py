@@ -15,8 +15,20 @@ ENV_PATH = ROOT_DIR / ".env"
 
 load_dotenv(ENV_PATH, encoding="utf-8")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")  # Optional: this model is tried first.
 LLM_MODE = os.getenv("LLM_MODE", "auto")
+
+# Models in the order they are tried, with requests per minute. Kept below Google's real limits.
+LLM_MODELS = (
+    ("gemini-3.5-flash-lite", 12),
+    ("gemini-3.1-flash-lite", 12),
+    ("gemma-4-31b-it", 15),  # Allows 30, but only 16K input tokens a minute.
+)
+LLM_DEFAULT_RPM = 12  # For a GEMINI_MODEL that is not in the list.
+LLM_TIMEOUT = 20  # Seconds to wait for one reply.
+LLM_SLOW_TIMEOUTS = {"gemma-4-31b-it": 90}  # It took 50 seconds in a real call.
+LLM_RATE_LIMIT_WAIT = 60  # Seconds, when Google does not say how long.
+LLM_RATE_LIMIT_RETRIES = 3
 
 SEED = 42
 MAX_RETRIES = 2

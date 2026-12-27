@@ -24,7 +24,7 @@ def model(monkeypatch: pytest.MonkeyPatch) -> MagicMock:
     client = client_factory.return_value.__enter__.return_value
     client.models.generate_content.return_value.text = '{"answer":"first"}'
     monkeypatch.setattr(llm.genai, "Client", client_factory)
-    monkeypatch.setattr(llm, "_pace_request", lambda: None)
+    monkeypatch.setattr(llm, "_wait_turn", lambda *args: None)
     monkeypatch.setattr(config, "GEMINI_API_KEY", "fake-api-key")
     monkeypatch.setattr(config, "LLM_MODE", "auto")
     return client.models.generate_content
@@ -65,10 +65,8 @@ def test_invalid_response_raises_llm_error(text: str | None, model: MagicMock) -
 
 
 def test_rate_limit_and_server_error_retry_then_success(
-    model: MagicMock, monkeypatch: pytest.MonkeyPatch
+    model: MagicMock, clock
 ) -> None:
-    waits: list[float] = []
-    monkeypatch.setattr(llm.time, "sleep", waits.append)
     model.side_effect = [
         errors.ClientError(429, {"message": "rate limited"}),
         errors.ServerError(503, {"message": "unavailable"}),
@@ -76,7 +74,7 @@ def test_rate_limit_and_server_error_retry_then_success(
     ]
     assert llm.ask_json("prompt", _Answer, "test").answer == "first"
     assert model.call_count == 3
-    assert waits == [1, 2]
+    assert clock.waits == [60, 1]  # No delay given for the 429, then the first server error wait.
     request = model.call_args.kwargs["config"]
     assert request.temperature == 0
     assert request.response_mime_type == "application/json"
@@ -86,11 +84,10 @@ def test_rate_limit_and_server_error_retry_then_success(
 
 
 def test_exhausted_retries_report_status_without_api_key(
-    model: MagicMock, monkeypatch: pytest.MonkeyPatch
+    model: MagicMock
 ) -> None:
-    monkeypatch.setattr(llm.time, "sleep", lambda delay: None)
     model.side_effect = errors.ServerError(500, {"message": "fake-api-key"})
     with pytest.raises(llm.LLMError, match=r"HTTP 500") as error:
         llm.ask_json("prompt", _Answer, "test")
     assert "fake-api-key" not in str(error.value)
-    assert model.call_count == 3
+    assert model.call_count == 3 * len(config.LLM_MODELS)

@@ -1,1 +1,1115 @@
-{}
+{
+  "06c96f601c101360c84b396716b200550349fac7585b0cc2b2c8b01bf435a6de": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Could we have a link that opens on the exam page?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Request to have a separate direct link for the exam page instead of sharing a file with the revision calendar."
+  },
+  "0704a44fa912d5144ec7750ecc04e558f99da098f007885eba3035e4f5d42863": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The public exam calendar and the revision calendar are in one file.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Request for a direct link to the exam page in the exam calendar instead of a shared file containing both exam and revision calendars."
+  },
+  "0adfcb842e0038c73d4802c4cacdfd7fadab570eb30a4f51549a49a012bc7782": {
+    "category": "conduct",
+    "deadline_hours": null,
+    "evidence": "A student threatened to hit me if I came back to the common room.",
+    "life_or_safety_risk": true,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "A student threatened physical violence in the common room, and the complainant is seeking a safe place to wait."
+  },
+  "0fa911e550bfb077acd08504e44bc57e56c3c3d8b73c59627b5ee7ec38aad9f8": {
+    "action": "Check the project-room window and secure the area to prevent further rain from entering."
+  },
+  "107522d305cd7d9b8ba2fec9dc84238718b6ce2517b3e0e31209f56d5eccbc08": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Can we get a transcript of the instructions read out at the practical?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Request for a transcript of the instructions read out at the practical exam due to hearing issues from the back of the room."
+  },
+  "11b7b36596324f4d72d839646ada21d13535b92dfbfd382af68fe65ced9f65c2": {
+    "action": "Check the exam portal to verify the current status of the student grades and consult the upload logs to investigate the discrepancy."
+  },
+  "1585aafb7f801ab927b8a50ee9dc524ae20bfa94a296de70c526889d11e421c3": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "The railing at the library stairs gave way when I leaned on it. Someone could fall down the stairwell.",
+    "life_or_safety_risk": true,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "The railing at the library stairs gave way, posing a fall hazard."
+  },
+  "15a1683fdcde9ea923702d8612a455f6154b0bb92e2436fdda019fa34c6379e7": {
+    "category": "exam",
+    "deadline_hours": 2,
+    "evidence": "My exam slip says Room 19, but the hall only goes up to 18.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The student's exam slip lists Room 19, but the building only has rooms up to 18, and the exam starts in 2 hours."
+  },
+  "16c4fb7208ddb4012ffaf325e4f7a54a4afb8e765f1eac7b418c355820d89cf0": {
+    "category": "exam",
+    "deadline_hours": 2,
+    "evidence": "My exam slip says Room 19, but the hall only goes up to 18. The paper starts in 2 hours.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The student's exam slip lists Room 19, but the building only has rooms up to 18, and the exam starts in 2 hours."
+  },
+  "18326f0e43709de9d3fdcc722092f919e580564552dc38cef3bb33af13c210b5": {
+    "category": "exam",
+    "deadline_hours": 48,
+    "evidence": "The deadline to appeal an exam result is in 48 hours, but every attempt to file mine goes back to the login page.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The user is unable to file an appeal for an exam result due to being redirected to the login page repeatedly, with a 48-hour deadline."
+  },
+  "1a1650273e2ce78ab3db9fa79d4cafdef1479140d8944c375a6cc896bfc1a701": {
+    "action": "Review the current room assignment and identify an available exam space that provides step-free access."
+  },
+  "1a222761f79c8c27e99ee57c8044f5ce6fa4f53e409d278c9973e3f1a4a5f1b6": {
+    "action": "Review the student's corrected exam slip against the existing record to verify the date change."
+  },
+  "1a56374cfe72777faadded6b005926ab381a47502fd2c4fb0470cedaca84679c": {
+    "category": "exam",
+    "deadline_hours": 18,
+    "evidence": "The maths resit is in 18 hours. Six students in our group still haven't been assigned seats.",
+    "life_or_safety_risk": false,
+    "people_affected": 6,
+    "property_risk": false,
+    "summary": "Six students have not been assigned seats for the upcoming maths resit in 18 hours."
+  },
+  "1fb13bda6370947c0809989f5d4cedc70a56aeb6f3871d666ca170afe0e0b269": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The printed hall list still has the old room, could that be updated too?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The exam room was corrected via email, but the printed hall list still shows the old room and needs updating."
+  },
+  "1fb6e3cdbfccecf7db0b65dee68d05bea346fcace6b6bd2a073d82d666e44e6c": {
+    "action": "Check the room assignment in the system and contact the exam scheduling office."
+  },
+  "216f3e6ceea309a27be8f28b192c5dbb8778b262a7476ca052ca70ead6dcac39": {
+    "action": "Verify the student's attempt to save the oral-exam sign-up and check the system logs for errors."
+  },
+  "24758d8015959cf4c1976211e16b5642651020a2cb7446ea2be081195c649809": {
+    "category": "it",
+    "deadline_hours": 48,
+    "evidence": "every attempt to file mine goes back to the login page",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user is unable to file an exam result appeal because the system repeatedly redirects to the login page."
+  },
+  "26c9fe4afa5062a1882812948b19ed8b3090e805ad4f34eb091a39651b54f4cd": {
+    "category": "conduct",
+    "deadline_hours": null,
+    "evidence": "A student told me they might hurt themselves tonight.",
+    "life_or_safety_risk": true,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "A student expressed intent to self-harm tonight and staff could not be located."
+  },
+  "26e7856ac2e44b1d881cbcd875c1edd09ef2d894bc136fa0b11918e77c2805af": {
+    "action": "Check the printer spooler service and clear stuck print jobs in the queue."
+  },
+  "2770b2727b1dab2113cb9bc626375ac18cbc7b634a9f69b8bc3622eb35664c22": {
+    "category": "exam",
+    "deadline_hours": 18,
+    "evidence": "Six students in our group still haven't been assigned seats.",
+    "life_or_safety_risk": false,
+    "people_affected": 6,
+    "property_risk": false,
+    "summary": "Six students have not been assigned seats for the upcoming maths resit in 18 hours."
+  },
+  "288fc18909559a46dee0b6c16a4d35f0798a0e36a8d94206c11a53ad57877964": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The supervisor collected my booklet but the attendance sheet has me absent.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The supervisor collected the student's exam booklet, but the attendance sheet marks them absent."
+  },
+  "29a2fa70e7487869ad482744b0e18989c628d47bab2155be67a31bec659b5143": {
+    "category": "exam",
+    "deadline_hours": 24,
+    "evidence": "My resit result appeal closes in 24 hours. The form gives me an error and I can't submit it.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The submit form for a resit result appeal gives an error, preventing submission before the deadline."
+  },
+  "29c26785d478a7eaf6ddc8e6a9c4f1878dfb02aaa9f15529c091715d236bd5e7": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Seven students got a paper with one blurry diagram.",
+    "life_or_safety_risk": false,
+    "people_affected": 7,
+    "property_risk": false,
+    "summary": "Students received an exam paper with a blurry diagram and were instructed to report their seat numbers afterward."
+  },
+  "2c74d5bd7f42df8297dbff64be8f24b97351fc4f122ce99f48cc9a77f0834558": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The timer on the practice screen doesn't show it.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The timer on the practice screen does not show approved extra time for exams."
+  },
+  "2e60cebee045a236edc3401156fd9cf337a607aaae11359378ac357adaf32ed8": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "two students requested step-free access",
+    "life_or_safety_risk": false,
+    "people_affected": 2,
+    "property_risk": false,
+    "summary": "Students requiring step-free access were assigned to a stair-only exam room."
+  },
+  "3004ffb2d5986e13a3c5e45b2d33958fe6c6e22a97384f2842fb24062c743873": {
+    "category": "schedule",
+    "deadline_hours": null,
+    "evidence": "My Tuesday workshop is now booked over another required class.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user's Tuesday workshop conflicts with another required class, and attendance is mandatory for both."
+  },
+  "310c7c13d15d2d842b291a0100f642fb76a832d54692b3151f219da1a9d73d76": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "last night two students were followed to the parking area",
+    "life_or_safety_risk": true,
+    "people_affected": 60,
+    "property_risk": false,
+    "summary": "Lack of security guards at the back gate after 6 pm has led to outsiders walking in and students being followed."
+  },
+  "316e59c6e85062721fdcb67d84f35f58a614c401aa8799df20c0a004f5bb1630": {
+    "category": "fees",
+    "deadline_hours": null,
+    "evidence": "The fee receipt heading is centred and I want it on the left.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user wants the fee receipt heading aligned to the left instead of centred."
+  },
+  "318d83a2a26961a70828fd8006e249e2dc4912f95df962b99a2ef545bc5835aa": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The sample paper has an orange border, and I'd rather it was plain.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user wants the sample paper border changed from orange to plain."
+  },
+  "32e4589d99a1b1546c23e6b55f3d4ba83cde007237898f6a2869be323acf05c0": {
+    "category": "it",
+    "deadline_hours": 12,
+    "evidence": "The lab printer queue won't clear.",
+    "life_or_safety_risk": false,
+    "people_affected": 10,
+    "property_risk": false,
+    "summary": "The lab printer queue is not clearing for ten students who need printouts for a submission."
+  },
+  "3456afeb3d73db9871974a581f647dd99fb1f6a90d819fb95a145fed688177b8": {
+    "category": "fees",
+    "deadline_hours": null,
+    "evidence": "The fee portal calls my waiver 'pending' even though the office gave me a confirmation slip.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The fee portal incorrectly shows a waiver as pending despite a confirmation slip from the office."
+  },
+  "346ce202743a9280e6ef8c0de8ce3dd4ef61f52e518022e439192f832c58eef0": {
+    "category": "schedule",
+    "deadline_hours": 54,
+    "evidence": "Five of us got conflicting notices for the same workshop. It starts in 54 hours.",
+    "life_or_safety_risk": false,
+    "people_affected": 5,
+    "property_risk": false,
+    "summary": "Five people received conflicting notices for the same workshop starting in 54 hours."
+  },
+  "354fda29a4e679c1e11788e4535a8991abd52fb1dee7dca1225d9f25e05c33ac": {
+    "action": "Secure the area around the library stairs and notify facilities staff promptly about the broken railing."
+  },
+  "359758552ab57f613590b65e94a1ddf463928af1fd1c4e2aaaaaaf8b95752426": {
+    "action": "Check the scheduling system to identify the conflicting workshop and required class times."
+  },
+  "3678596a291f978865cb371bc5c85bbc6b25c47413ee80c22ffd4a25f6548d68": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The supervisor collected my booklet but the attendance sheet has me absent.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The supervisor collected the student's booklet, but the attendance sheet marks them absent, and they are requesting the office to check."
+  },
+  "386cece71a3f20c59d53531d8d367a1c935323bdb57ed972afd470d6319ab1b7": {
+    "action": "Investigate the login loop issue preventing exam appeal submissions."
+  },
+  "38e8296b793f197700dba2ed2df5ee0924dd0781fa869cdfc30bd66108e96025": {
+    "category": "schedule",
+    "deadline_hours": 54,
+    "evidence": "Five of us got conflicting notices for the same workshop. It starts in 54 hours.",
+    "life_or_safety_risk": false,
+    "people_affected": 5,
+    "property_risk": false,
+    "summary": "Five individuals received conflicting notices for the same workshop starting in 54 hours."
+  },
+  "3979d9774e2c23a5cf35a0cfd85d9c5e6fd43f3fe316c5051c15a804ea0744e2": {
+    "action": "Secure the area around the exam script cabinet to prevent further water damage and notify the facilities team immediately to repair the leaking pipe."
+  },
+  "39bfd0ad033f1e2e5b4c979609825c8d06759a864c07469c49a2e34116645dd7": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "A strong gas smell just spread through the room where 25 of us are sitting the paper.",
+    "life_or_safety_risk": true,
+    "people_affected": 25,
+    "property_risk": false,
+    "summary": "A strong gas smell spread through a room where 25 people are taking an exam."
+  },
+  "3a0c250fb797f4425ff3c67494d6a772afea2b29dd67f68a46a23efbf2a56e95": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "There's a fire in the corridor outside the exam hall, and 110 students are still inside with one exit blocked.",
+    "life_or_safety_risk": true,
+    "people_affected": 110,
+    "property_risk": true,
+    "summary": "A fire has broken out in the corridor outside the exam hall, trapping 110 students inside with one blocked exit."
+  },
+  "3b48398c6d04eb41582fa54e4e62603f7b7bb9bfb65f523b22af3bd160fbbdb6": {
+    "category": "conduct",
+    "deadline_hours": null,
+    "evidence": "A student told me they might hurt themselves tonight.",
+    "life_or_safety_risk": true,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "A student stated they might harm themselves tonight, and staff could not be located."
+  },
+  "3c1bb14f6f819e2152fd1d52c433fe3763c28abeb33468a38207ec4167d5cc64": {
+    "action": "Review the current layout of the three sample question PDFs to determine the feasibility of organizing the content by topic."
+  },
+  "41b96fd8bb30a8d1cc613abe8a42b414ac75a092af81d09c0da0e368df0482de": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "Grades for 120 students show as blank in the exam portal.",
+    "life_or_safety_risk": false,
+    "people_affected": 120,
+    "property_risk": false,
+    "summary": "Grades for 120 students are showing as blank in the exam portal despite being uploaded."
+  },
+  "4218f1f05639af2bada4e34791b4f48b9c98225725b461408ebe97643d135a38": {
+    "action": "Check the physical inventory of the remaining printed answer booklets for the affected exam to identify any additional copies missing page 4."
+  },
+  "43b052f3c4d95406e731fb1847460926e1d453c3c33b5112a0d527486cbf159d": {
+    "action": "Check the learning management system submission logs to verify the paper status."
+  },
+  "43b38b2c82fd371eb1bbc42d7d45dbcba5795699cb49274a052ee648c8ee5522": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "Wi-Fi in the reading room keeps dropping.",
+    "life_or_safety_risk": false,
+    "people_affected": 8,
+    "property_risk": false,
+    "summary": "Wi-Fi in the reading room keeps dropping, preventing connection for eight users."
+  },
+  "47e735276827cd1f399ad9b0ef1f73fc39265b05ff1dad7371650b3dd70557bf": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "The specimen paper link opens last year's version.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The specimen paper link leads to last year's version instead of the current one."
+  },
+  "495f3db5513ccaff339403598583597c3cd39a7e66990b4bbfa7f7f21727b3c2": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "I finished the online paper but the submission screen still says attempt in progress.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user finished an online paper, but the submission screen indicates the attempt is still in progress."
+  },
+  "499e9323790c6d622d7400975883a40df4f906c0119a5f93316f548292aec633": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The retake dates page has said 'coming soon' for a month.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The retake dates page has displayed 'coming soon' for a month without an actual date published."
+  },
+  "4ca576c90388f04c9922bc92321960c00c2178f9dd130d9d89a74e78d1493d54": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Could someone put the marking rubric for the sample paper back online?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The marking rubric for the sample paper is missing from online access."
+  },
+  "4e6a26deba9a5be2f2f66a0f3f82b65fc49c6b7efafd7cc88fe9f2e2d113e0f7": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "A pipe above the exam script cabinet is leaking onto stored answer sheets.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "A leaking pipe is damaging stored exam answer sheets."
+  },
+  "533d7d0c43f32dc8fde5e5851d544eabcbb0dd039cc34b6c0ab6b7f2ecec336e": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "A loose ceiling panel over our exam desks is swinging. It nearly fell while we were taking the paper.",
+    "life_or_safety_risk": true,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "A loose ceiling panel is swinging over exam desks and nearly fell during a paper."
+  },
+  "53a182fd6b513a5943f29962a55bcfe427f6b434088da12007aa551c10e5a1e3": {
+    "action": "Secure the area and promptly notify responsible staff regarding the student's safety."
+  },
+  "53b5a7b35d40672fe07a606df31a09e81d174ed1b5f90b490ea6645eb08a2314": {
+    "action": "Check the student database to verify the status of the makeup exam application and locate any assigned reference number."
+  },
+  "54f7d9d1cd9753ca31914b8e533e5c3e6b1af99a5a2a652d12777ff2a84195c9": {
+    "category": "conduct",
+    "deadline_hours": null,
+    "evidence": "last night two students were followed to the parking area",
+    "life_or_safety_risk": true,
+    "people_affected": 60,
+    "property_risk": false,
+    "summary": "Security guard is absent at the back gate after 6 pm due to exam hall duty, allowing outsiders to enter and leading to students being followed."
+  },
+  "5da37d9da04c705365f9866c04892c823912f3861ae86bd976bdc9739a7bc87e": {
+    "action": "Review the student's receipt and workshop booking history to verify the duplicate charges."
+  },
+  "608785f1b4f5215979d782fdce64bfa3e755acd4e7e0d8059cc5347751379b43": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "Rain is getting in and damaging the printers on the sill.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "The project-room window does not latch, allowing rain to enter and damage printers."
+  },
+  "61cc32776893d067dea6e4fa442022e74f9d5ca5a0e15a3dfc2b6ace73cbb7aa": {
+    "category": "fees",
+    "deadline_hours": null,
+    "evidence": "The fee portal calls my waiver 'pending' even though the office gave me a confirmation slip.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The fee portal incorrectly shows a waiver as pending despite a confirmation slip from the office."
+  },
+  "64a5dd0c47dd465ce72b9114978573599ff0f50d481ae8437fc0c05dff9af856": {
+    "category": "it",
+    "deadline_hours": 12,
+    "evidence": "The lab printer queue won't clear.",
+    "life_or_safety_risk": false,
+    "people_affected": 10,
+    "property_risk": false,
+    "summary": "The lab printer queue is stuck and cannot clear, affecting ten students who need printouts for an upcoming submission."
+  },
+  "65207b951456e4ed6b8c953899105e78be56c4a61224115b39e0597888679018": {
+    "action": "Check the online submission portal for the reported error and advise the student on alternative submission methods."
+  },
+  "6be86cc0f83fcc9e0678e5381bd87fcb17c4206afecb7edd9355aad2be24ef38": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "The specimen paper link opens last year's version.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The specimen paper link opens the wrong file from last year."
+  },
+  "6c487c0e3ae97963bcf1321aea932ef95895ec5ae82e092d8e863a01c04f132a": {
+    "category": "it",
+    "deadline_hours": 24,
+    "evidence": "The form gives me an error and I can't submit it.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The submitter is unable to submit a resit result appeal form due to a technical error, with the deadline closing in 24 hours."
+  },
+  "6cf4c8d8134ffc0274e14603bd275dd75db7778407d505202238285ae12b4cd1": {
+    "action": "Check the attendance sheet against the collected booklet."
+  },
+  "700ea35be404de6ff791b0a28ac27b6bc2f7244da865b103b8bf04f2b53c3352": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "The lab sink is running onto a plugged-in extension lead. I saw sparks and stepped out.",
+    "life_or_safety_risk": true,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "A lab sink is overflowing onto a plugged-in extension lead, causing sparks."
+  },
+  "702bae637600cc33ec64460420b86a4e72022611e17ab43ad7813b96541a669a": {
+    "category": "exam",
+    "deadline_hours": 72,
+    "evidence": "The seating plan assigns the same seat to me and another student. Our exam is in three days.",
+    "life_or_safety_risk": false,
+    "people_affected": 2,
+    "property_risk": false,
+    "summary": "The seating plan assigns the same seat to two students for an exam in three days."
+  },
+  "72ef30411deb321e94bf4bc9e1fcc77663898921adf90f912325fdd59ebe08e5": {
+    "category": "conduct",
+    "deadline_hours": null,
+    "evidence": "A student threatened to hit me if I came back to the common room.",
+    "life_or_safety_risk": true,
+    "people_affected": 2,
+    "property_risk": false,
+    "summary": "A student threatened physical violence in the common room, and the complainant is seeking a safe waiting area."
+  },
+  "755e0f9562119c8567c69cc82e23be16d1ecd64d442779e4fd00738f605969ce": {
+    "action": "Inspect the loose ceiling panel over the exam desks and secure the area to prevent injury."
+  },
+  "75f7431dc882a8475429cc61de29330737d61a5e28b433d5ab1e198b2e13ab72": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Can we get a transcript of the instructions read out at the practical?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Request for a transcript of the instructions read out during the practical exam due to inaudibility from the back of the room."
+  },
+  "765d94e83f30c06b63e86f3327107c5f10860b3f24f5a3b4381bbe6b93942a5f": {
+    "category": "fees",
+    "deadline_hours": 36,
+    "evidence": "The refund form closes in 36 hours.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The customer was charged twice for a single workshop booking and needs to submit a refund form before the deadline."
+  },
+  "7733225c1c81699ddd98ccc1438cff5c6d22b0e523ea8de94b6ff489fa5b01e6": {
+    "action": "Check the wireless access point in the reading room to diagnose the connectivity drops affecting users."
+  },
+  "780f67f6c8b7504e347c03dcb9208cffe072272547c95cf8fc8422f9a219a014": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Two tutors gave our lab group different allowed calculator lists for the same practical.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Two tutors provided conflicting lists of allowed calculators for the same practical lab group."
+  },
+  "79b42e01b694b0fe90d4da49e6dcca0a3d7d1d72f1917b48124be08097ef0295": {
+    "action": "Secure the area and notify responsible staff promptly about the fire in the corridor."
+  },
+  "7a9d4cad114ff722cf505ae61524238a10cfe17f8a371fd51202ea98789bffe2": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "Could someone put the marking rubric for the sample paper back online?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The marking rubric for the sample paper is missing online after revision week."
+  },
+  "7ace0a7b45a54d2dd2d4b2d0a8c2adc3e81c92a7370b5f3438fa12e6abea1ff4": {
+    "category": "exam",
+    "deadline_hours": 72,
+    "evidence": "The seating plan assigns the same seat to me and another student. Our exam is in three days.",
+    "life_or_safety_risk": false,
+    "people_affected": 2,
+    "property_risk": false,
+    "summary": "The seating plan assigns the same seat to two students for an exam in three days."
+  },
+  "7c1738227f576121fe4fcc044c097bbc679d5fab171d952dbc345cd63a2b3d06": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "Rain is getting in and damaging the printers on the sill.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "The project-room window does not latch properly, allowing rain to enter and damage the printers on the windowsill."
+  },
+  "7e594c792a263422ac284adb7d9eca3a1b8b34cf762d2ec0b57947af2fb74ca4": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "The library login button is blue.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user wants the library login button color changed from blue to green."
+  },
+  "7f5a59b685bcc26a7b7f54a128c66568a64cfb1594aa24e3769f4f96f7d19bfe": {
+    "action": "Review the exam handbook and add bookmarks to the section on resit rules."
+  },
+  "7f7d694e0c4979633985e01642b381d069b0fffd3761fa7420e98869af9cf357": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "We can't open the fire exit because the queue blocks it.",
+    "life_or_safety_risk": true,
+    "people_affected": 120,
+    "property_risk": false,
+    "summary": "The new studio slot has 120 people lined up in the corridor, blocking the fire exit."
+  },
+  "80876b509cb7d3fb1e09ea487d5e81a56080a46ba7bc2bfa878e820c5c6480d0": {
+    "action": "Review the alignment of the fee receipt heading."
+  },
+  "81999f8539af795edad543d227fb01f0a28769d688f505086cafa5487c608261": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "A loose ceiling panel over our exam desks is swinging. It nearly fell while we were taking the paper.",
+    "life_or_safety_risk": true,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "A loose ceiling panel over exam desks is swinging and nearly fell during a paper."
+  },
+  "81c861914eaf78dff1f621d2aa1cb4c26f1773930f3f82ee04101418ce354935": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The second version of the exam paper and the marking guide label the graph differently.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Discrepancy in graph labeling between the exam paper and marking guide for question 3."
+  },
+  "82475f916cc0989f9fc899bb5875cf2dbfc767560b5d892b200460d9d56fcf9c": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "The second-floor drinking fountain has been dry since Monday.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The second-floor drinking fountain has not been working since Monday."
+  },
+  "83a341f4e27791358726098735bc8b63e2272eebac352284633ac157d12be5c7": {
+    "category": "conduct",
+    "deadline_hours": null,
+    "evidence": "Yesterday they threatened to hurt me.",
+    "life_or_safety_risk": true,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "A student is being followed to the bus stop and received a threat of physical harm after asking the person to leave them alone."
+  },
+  "8451d4c44ec4c391f97f3065d72fa79cc883ba74baf6e8cc062a5e73aee0e76e": {
+    "action": "Check the course page to locate the marking rubric for the sample paper."
+  },
+  "85023ca386384d845e74a4462dd25d9c8995945c2c905a8c3961fd021faf0a48": {
+    "action": "Check the official module handbook to confirm the current allowed calculator list for the practical."
+  },
+  "8e7e4c9a46d9e6e766dd3cf60331431ffaffacda81ab12d18a3595e0140ebeb0": {
+    "action": "Verify the correct link for the current specimen paper and update the web resource."
+  },
+  "9292dac816c5763414028f7b1b9048d34c1cf40318db81949e6e9c958847582c": {
+    "action": "Investigate the submission form error to assist the student before the appeal deadline."
+  },
+  "93f7facf80156ac4bb0ad514d357cabd9505bf8870e81807e077b65dacf87120": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The sample paper has an orange border, and I'd rather it was plain.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user is requesting a plain border on the sample paper instead of an orange one."
+  },
+  "9474565bcacfd63a1cffb92394eb26e454dcbe67aa86b8fb809868eda8c83fba": {
+    "action": "Verify the student's approved exam arrangements against the settings on the practice screen timer."
+  },
+  "949bf1374ced113e4bcea2057252e59a1ad17c7e725e52272f04d8e987be72f7": {
+    "category": "conduct",
+    "deadline_hours": null,
+    "evidence": "Yesterday they threatened to hurt me.",
+    "life_or_safety_risk": true,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "A classmate is persistently following the complainant and threatened to hurt them."
+  },
+  "95e4fcc69af4037882ee27c147f484f08215d54343b1ffa2df409922546bffff": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Thirty candidates were told to wait outside after the exam for a missing answer booklet.",
+    "life_or_safety_risk": false,
+    "people_affected": 30,
+    "property_risk": false,
+    "summary": "Thirty candidates were told to wait outside after the exam for a missing answer booklet and have not yet received an update."
+  },
+  "97dee2854803be028fdd9665009fc6ac134852c4d293156fb203c6302fbaabd9": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "The railing at the library stairs gave way when I leaned on it. Someone could fall down the stairwell.",
+    "life_or_safety_risk": true,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The library stair railing broke, creating a fall hazard."
+  },
+  "98430c704ed0d9c39f604e7f7f2a9a974f0509141a15aaf16e9d7630ff6db454": {
+    "action": "Review the accessibility requirements for the assigned exam room and contact the scheduling office to request a step-free location for the affected students."
+  },
+  "99541d0c26c1e8dba36dda3d0ae01a928cb5a404c42f9715ebbb3147e26ddb21": {
+    "action": "Review the exam records to determine the status of the missing answer booklet."
+  },
+  "9a2fefa3116ddf256c2f8fc4dc6b3953088a1f87a70e3b1311e596c67080d725": {
+    "action": "Review the current link structure for the public exam calendar and the revision calendar to determine if a direct link to the exam page can be provided."
+  },
+  "9c9ab6e56bd6dc26c1a319bde9d33f1e07329ede25167dd369ef1f2dae5239fb": {
+    "action": "Review the recent staffing schedule for the back gate and exam hall duty to verify security coverage."
+  },
+  "9d25f0b31ad9970b5753ddbfde32f5631f6cba15e8647aad62beddc298e44a36": {
+    "category": "schedule",
+    "deadline_hours": null,
+    "evidence": "My Tuesday workshop is now booked over another required class.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The student has a scheduling conflict where their Tuesday workshop overlaps with another required class, and both require attendance."
+  },
+  "a21cb63fabe1a95ab6e4bfe65486d5862253c96a9200c4419875c7fac8b04fa9": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Any chance the sample questions can be put in order by topic?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Request to organize sample questions by topic across PDFs."
+  },
+  "a252f9d65c7eef2c917f3ecea5f29cadd771f127802d8c4f1a413a1754ed0b0e": {
+    "action": "Secure the area and promptly notify responsible staff to clear the blocked fire exit."
+  },
+  "a2999a6f1b6778dc4664ad188a04f9b0451e7f2c0182caf6b988aefd0f89c766": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The printed hall list still has the old room, could that be updated too?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user noted that while exam room corrections were sent by email, the printed hall list still shows the old room and needs to be updated."
+  },
+  "a3bfbdaa76bff23c79bef9030eec595ace6f86e0cc39004adb4308825075a59f": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Our printed answer booklet skipped page 4.",
+    "life_or_safety_risk": false,
+    "people_affected": 26,
+    "property_risk": false,
+    "summary": "The printed answer booklet skipped page 4 for all 26 students, and the invigilator documented the issue."
+  },
+  "a46b9f08a9cfd20d1abcbc002d46c244dee6315556d13430e76927ac7496d85f": {
+    "category": "it",
+    "deadline_hours": 8,
+    "evidence": "Mine won't save even though the slot looks free.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The user cannot save their oral-exam sign-up despite the slot appearing free, with 8 hours until the deadline."
+  },
+  "a77e3dfe6f2b0d9207810438a02498da08ba05993fb3f09c5e68eb7ddb0fa745": {
+    "action": "Investigate the authentication loop preventing exam result appeal submissions."
+  },
+  "aa6e59a14fe287656377b9596b1aa03f0d2fd88e3b0218b2882fcb8c6aae8bd1": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "The lab sink is running onto a plugged-in extension lead. I saw sparks and stepped out.",
+    "life_or_safety_risk": true,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "Water from a lab sink is overflowing onto a plugged-in extension lead, causing sparks."
+  },
+  "abda07dcb7cd13435211dcb5d76b9f258a8bae5c3e57b369748b9d0beda5b0cf": {
+    "category": "schedule",
+    "deadline_hours": null,
+    "evidence": "Our seminar moved and 22 of us got a calendar invite with the old start time.",
+    "life_or_safety_risk": false,
+    "people_affected": 22,
+    "property_risk": false,
+    "summary": "Seminar room changed and 22 students received a calendar invite with the incorrect start time."
+  },
+  "afa8670f8e35ec9bf6a8fdf1f6e384c6d57b6e7d1ac1a441e99938ecdb8276bd": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The date on my old exam slip is wrong.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The user wants to replace an incorrect date on an old exam slip with a corrected copy."
+  },
+  "b0ee2c9271331e0eeb85e36f67428d3ca292b9f7124a907a2d38e98661673437": {
+    "action": "Secure a safe location for the staff member and notify campus security regarding the threat in the common room."
+  },
+  "b3833da13711d3066811ecd3c41517a3e87b367363336d785751298cbbe64119": {
+    "action": "Review the practice exam document to check the heading font against the formatting guidelines."
+  },
+  "b49466e01a084df0f4b95998ccce1fd5f8eeb10c0d91955bc6cc01df708a671b": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "A pipe above the exam script cabinet is leaking onto stored answer sheets.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "A leaking pipe is damaging stored exam answer sheets."
+  },
+  "b4b849dd98a48b07534c92da550a44b18314fbcd7dc2d268fa28a74a56ebfcfc": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "We can't open the fire exit because the queue blocks it.",
+    "life_or_safety_risk": true,
+    "people_affected": 120,
+    "property_risk": false,
+    "summary": "A large queue of 120 people is blocking a fire exit in the corridor of the new studio slot."
+  },
+  "b69e9e6ad51241633a5753f648b0ec47abb75dd1143229040213ce0c929f71e9": {
+    "action": "Review the graph labels in the second version of the exam paper and the marking guide for question 3."
+  },
+  "b70cc175b80ddc4551e72644e117a174699106bc470290340cbb9ea0940815ac": {
+    "action": "Check the current seating chart and assign seats for the six students."
+  },
+  "b80f2098bfab57d2ed30a2b07ec7746374d6fbeb60e5e06bef0b72e835bfdbfd": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Seven students got a paper with one blurry diagram.",
+    "life_or_safety_risk": false,
+    "people_affected": 7,
+    "property_risk": false,
+    "summary": "Seven students received a paper with a blurry diagram, and the examiner instructed them to report their seat numbers afterward."
+  },
+  "b8401f2f2570c7264aa28d0217222e807f9de5dc0026b4cbc0db986f25d76b9e": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The retake dates page has said 'coming soon' for a month.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The retake dates page has been showing 'coming soon' for a month without a published date."
+  },
+  "b89931ab0f2d4ca47caabfb0e06429ba48549a05a5cf21f92eda55a9deb0d430": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Two tutors gave our lab group different allowed calculator lists for the same practical.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Conflicting calculator lists were provided by two tutors for the same practical lab group."
+  },
+  "bcbebcc186882ad72731794c6b50b88d8aef4dda8962cdb883a5bb341fe1a19e": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "The copier room leaks onto boxes of spare toner. They are being ruined",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "The copier room is leaking onto boxes of spare toner, ruining them, while the room is locked and power is off."
+  },
+  "bf317cb418968d43aa22a358e55f0ada9bed4ccb76725424ea8f8daf10e3b279": {
+    "category": "it",
+    "deadline_hours": 8,
+    "evidence": "Mine won't save even though the slot looks free.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The oral-exam sign-up closes in 8 hours and the user's slot choice will not save despite appearing free."
+  },
+  "c07ed1506ac7ba61be962ad83eb50c850713a092868fe4c80a2e6411cffa68d0": {
+    "action": "Verify the current security staffing schedule for the back gate and assess the impact of the recent personnel reallocation."
+  },
+  "c08175bd1a754c763a94178da73cb2ab6ffa31191320d8b752994365b3920596": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "My makeup exam application shows 'received' and nothing else.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The makeup exam application status shows received without a reference number."
+  },
+  "c12b19cda4f848f9c76c78ababb15aab8bbddd42fe4af7bf4e92e49de79db1de": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "Any chance the sample questions can be put in order by topic?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Request to organize sample questions by topic instead of spreading them across three PDFs."
+  },
+  "c43b8b68b5c911cf4629dfce75340db665658a9c0a22940ea002f80da2f73af3": {
+    "action": "Secure the area if an immediate hazard exists and promptly notify campus security or relevant staff regarding the reported threats and stalking."
+  },
+  "c57f38ac5141d70fed665b0f21d5d7261af99cb52ff82f709096e22360624fb0": {
+    "category": "fees",
+    "deadline_hours": null,
+    "evidence": "The fee receipt heading is centred and I want it on the left.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user wants the fee receipt heading aligned to the left instead of centred."
+  },
+  "ca7c61281b7e912b0f9448c074c2df612aeb11fe4a0067ce793f75c28dbf388c": {
+    "action": "Inspect the second-floor drinking fountain to verify the reported lack of water."
+  },
+  "cb16617f1a3ec28d199c581b5653def40ff24bad10e5641dbae7830521646d1c": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The date on my old exam slip is wrong.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The user has an incorrect date on their old exam slip, possesses a corrected slip, and requests the removal of the old copy."
+  },
+  "cbbfd0ce8ccd99097b1d558af797dbeddf7d1c31ea203584a3bddb03aa7c220a": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "Grades for 120 students show as blank in the exam portal.",
+    "life_or_safety_risk": false,
+    "people_affected": 120,
+    "property_risk": false,
+    "summary": "Grades for 120 students are showing as blank in the exam portal despite being uploaded."
+  },
+  "cc701f265dd81d6853990712f649a84ac956b2842cde01a6c2238dd13f32c0a5": {
+    "action": "Secure the area and notify responsible staff promptly about the gas smell."
+  },
+  "ccf149bd8458e1b44a8b837dcf61628ba0558ca3210fa2c6f4d8ad3afb5ff242": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Could the exam office add bookmarks to that long handbook?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "A request to add bookmarks to the long exam handbook to easily find rules on resits."
+  },
+  "ce290a0eb759cd0347fcc479778cabcb55d660e15a5d435cae8235eee290cdf7": {
+    "action": "Check the online course page to verify the visibility status of the marking rubric for the sample paper."
+  },
+  "d0a164b686d6c8e6ebfd3e8a143fdfb5649a518a7d6192ccdafd4554290464f0": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "My makeup exam application shows 'received' and nothing else.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The makeup exam application status only shows received without a reference number."
+  },
+  "d18ccd3c90a19912dae84759ee592ab528dec2388aaedef3c5da839e908129e1": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "A strong gas smell just spread through the room where 25 of us are sitting the paper.",
+    "life_or_safety_risk": true,
+    "people_affected": 25,
+    "property_risk": false,
+    "summary": "A strong gas smell spread through a room where 25 students are taking an exam."
+  },
+  "d1b7456b1c9341ff9432f7831aa50b8db23bf21195ab5ab5e1d1bda21e64ac6f": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "Wi-Fi in the reading room keeps dropping.",
+    "life_or_safety_risk": false,
+    "people_affected": 8,
+    "property_risk": false,
+    "summary": "Wi-Fi in the reading room keeps dropping and students cannot reconnect."
+  },
+  "d2b0af1583705031c5feb1dbfb797fdbc76df5cc90cec98beb506713a7117f1e": {
+    "action": "Secure the area and notify responsible staff promptly."
+  },
+  "d6aacb47895601b7f1a9ad99473919d2b56bfd38b3a20dbdaa11174cb21c81e2": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "The copier room leaks onto boxes of spare toner. They are being ruined",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": true,
+    "summary": "Water is leaking from the copier room onto boxes of spare toner, causing damage."
+  },
+  "dac80a5fac259c78cba61a66d2a0714cf5a6d1750d2f59e2d5ed973ada84c2c2": {
+    "action": "Verify the correct semester details for the mock exam cover sheet."
+  },
+  "db70504bce88145f8ed4d45fbdcab0ebd4f782dccadf510b520e2eb4c8bed903": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The cover sheet for the mock had the wrong semester on it.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The mock exam cover sheet had the incorrect semester printed on it, though the questions were correct."
+  },
+  "dbccf3f58e693dd7bee4a32d99c46fe598ef63aadac0c9083a12fc4f6af2a481": {
+    "action": "Check the exam seating chart and database records to resolve the double-booking for the student."
+  },
+  "dda3824d370f4cf850597eac5030c9a9a7d70a86186666496ed91dc5c7361d39": {
+    "category": "schedule",
+    "deadline_hours": null,
+    "evidence": "Our seminar moved and 22 of us got a calendar invite with the old start time.",
+    "life_or_safety_risk": false,
+    "people_affected": 22,
+    "property_risk": false,
+    "summary": "Seminar room changed and 22 students received calendar invites with the incorrect start time."
+  },
+  "ddeaa3cc6b592fc3b2d27bd6bf7cb17a26b1a1bbe85ba605921c606b5cc59e54": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Our printed answer booklet skipped page 4.",
+    "life_or_safety_risk": false,
+    "people_affected": 26,
+    "property_risk": false,
+    "summary": "Printed answer booklets skipped page 4 for a group of 26 students, which was noted by the invigilator."
+  },
+  "e02eed093c5222aa987bc97afd83d87f2ebd73a296ee00be79e0c41755560564": {
+    "action": "Review the calendar invite start time and send an updated schedule to the 22 seminar attendees."
+  },
+  "e0e29b8d46fab3aef658c982b366a1fcda8192fda4224e52ce0ae9ca781aef53": {
+    "action": "Review the workshop schedule and attendee list to resolve the conflicting notices before the session starts."
+  },
+  "e296edb51d4ff701a0ce2f3fc6dfab3f33dade1a96829873ca5b0a326a559209": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Could the exam office add bookmarks to that long handbook?",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "Request for bookmarks to be added to the exam handbook to make finding resit rules faster."
+  },
+  "e31eccc4c7d22eb035e7feb8e731d2a637cc72855b3fd24c2954611d795562e2": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "I finished the online paper but the submission screen still says attempt in progress.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The online submission screen indicates attempt in progress after finishing the online paper."
+  },
+  "e394d5fa002b7d5df16def4d943d0cd65bdf69f530e09286bdc316cba05c360f": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The cover sheet for the mock had the wrong semester on it.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The mock exam cover sheet contained an incorrect semester, although the questions were correct."
+  },
+  "e4851d8300f809a3f2a4d74a633168ecc21acf9aed763066584cf0c1dd9aebf1": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "The second-floor drinking fountain has been dry since Monday.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The second-floor drinking fountain has been dry since Monday while the downstairs one works."
+  },
+  "eacaebee8e7d3e0f88fd748cda68c9ee4c8d98e9a19547fab8fce16afd11beca": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "There's a fire in the corridor outside the exam hall, and 110 students are still inside with one exit blocked.",
+    "life_or_safety_risk": true,
+    "people_affected": 110,
+    "property_risk": true,
+    "summary": "A fire has broken out in the corridor outside the exam hall, blocking one exit while 110 students remain inside."
+  },
+  "eccad6b49232f4c610c1a9db9ae04b0336caa2fc0ac63763a4ae63cf37ce2eba": {
+    "category": "facilities",
+    "deadline_hours": null,
+    "evidence": "We were assigned to a stair-only exam room even though two students requested step-free access.",
+    "life_or_safety_risk": false,
+    "people_affected": 2,
+    "property_risk": false,
+    "summary": "Students requesting step-free access were assigned a stair-only exam room."
+  },
+  "ee8fe6e767cad99a122039f4a3ba8fb0cf14b5e82243b9d7ac7e76e9c25fff0d": {
+    "action": "Check the fee portal waiver status against the confirmation slip provided by the office."
+  },
+  "ef4d96455d8a25b244276eee4e8e6ac2fbf2d9fee2caf4b4c426a4c9a0d4902e": {
+    "action": "Check the sample paper for the orange border mentioned in the report."
+  },
+  "ef84868d182881a5f7c8dd061aedcaf48ffff829534744d00b2de4dbb8f9df35": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The heading on the practice exam is in the wrong font.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The practice exam has the incorrect font on the heading."
+  },
+  "ef9d2c7825c1fae4babaee74d310c2edcf87657a67f2ac658ad4e5702fd2dd2c": {
+    "action": "Check the printed hall list and update it with the corrected exam room."
+  },
+  "f0e288b9c73094db79569844e61b7d688048b573d28a6b850a035f058c6fa5b7": {
+    "category": "it",
+    "deadline_hours": null,
+    "evidence": "The library login button is blue.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "User prefers the library login button to be green instead of blue."
+  },
+  "f1297b2f499a16aea9c2250bd4b315eddc34992484afcf4d37535ece02b941eb": {
+    "action": "Review the current arrangement of sample questions across the three PDFs to assess feasibility of organizing them by topic."
+  },
+  "f1a7b8109a153a7c6ab4a114e1126f76ed200477319b72c92adc5830b6b0052e": {
+    "category": "fees",
+    "deadline_hours": 36,
+    "evidence": "My receipt shows two workshop charges for the same booking.",
+    "life_or_safety_risk": false,
+    "people_affected": 1,
+    "property_risk": false,
+    "summary": "The user was charged twice for the same workshop booking and notes the refund form closes in 36 hours."
+  },
+  "f3626cb9db340c7e49911c02cb1618264813df943eeb9c93b9f4fdf46274ed9b": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The timer on the practice screen doesn't show it.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The student has approved exam arrangements for extra time, but the timer on the practice screen does not reflect this."
+  },
+  "f4272737b8c1cd78cfd5d05e0d6f41fe0efb7fce4be9f34f1c70c3000e41c6fb": {
+    "action": "Locate the transcript of the instructions read out at the practical and make it available to the student."
+  },
+  "f61b6f949542a2c79780e0f795c0356de26eeb3fc87507453cb2a20c0b9a422c": {
+    "action": "Check the exterior of the locked copier room to verify the water leak and notify the facilities maintenance team promptly."
+  },
+  "f631590b6530bed235419c2073d72c7dc3338583ad7da5f0f35f17d4789f5ef1": {
+    "action": "Check the retake dates page to determine if an actual date has been published."
+  },
+  "f7d51e60a8f46f8fab386730546189b25856230024c81b7d852a93b6a6de6ff5": {
+    "action": "Check the exam paper with the blurry diagram and record the affected seat numbers."
+  },
+  "f97e660f1ed4fc7dee9be8d6bfd537f8f6f326789bdfc1966bca104dbe227c49": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The heading on the practice exam is in the wrong font.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The heading on the practice exam is in the wrong font and needs to be changed."
+  },
+  "f9ed880487fa3c78b9c7ff7c0c6c6db8c3f6675eb30052d6384b272620d6dca2": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "The second version of the exam paper and the marking guide label the graph differently.",
+    "life_or_safety_risk": false,
+    "people_affected": null,
+    "property_risk": false,
+    "summary": "The second version of the exam paper and marking guide label a graph differently, and the user asks the marker to check question 3."
+  },
+  "fada1ce7694c38bb11c02c6a4ff05e170099dfd32fc28da6e872f4c116fb19e3": {
+    "category": "exam",
+    "deadline_hours": null,
+    "evidence": "Thirty candidates were told to wait outside after the exam for a missing answer booklet.",
+    "life_or_safety_risk": false,
+    "people_affected": 30,
+    "property_risk": false,
+    "summary": "Thirty candidates were forced to wait outside following an exam due to a missing answer booklet and have received no update."
+  },
+  "fb018a341ca0075b7e875226ed02d7d761611e4aa1f786ec2b718544da945fb3": {
+    "action": "Secure the area immediately and notify facilities staff about the live electrical hazard."
+  },
+  "ffd472499a1b5efacf54bbb84539b20643cf33766faee3c976009bdecc9832ba": {
+    "action": "Check the CSS styling of the library login button to verify its color."
+  }
+}

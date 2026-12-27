@@ -1,0 +1,44 @@
+Eval, round 1
+Run at: 2026-12-28 00:28 Pakistan time
+Command: python -m sunwai.cli eval (answers come from data/llm_cache.json)
+Cache: 163 answers. 47 were saved before this run, by a version that did not record the model (it only used gemini-3.5-flash-lite unless .env said otherwise).
+New answers in this run: gemini-3.5-flash-lite 115, gemini-3.1-flash-lite 1, gemma-4-31b-it 0
+
+Full output:
+
+fast | demo complaints | 0 offline estimates, 0 errors
+  category (exact): 33/40 (82%)
+  summary (exact): 0/40 (0%)
+  life_or_safety_risk (exact): 40/40 (100%)
+  property_risk (exact): 39/40 (98%)
+  deadline_hours (exact): 40/40 (100%)
+  people_affected (exact): 31/40 (78%)
+  evidence (exact): 8/40 (20%)
+  evidence (verbatim in complaint): 40/40
+fast | hidden tests | 0 offline estimates, 0 errors
+  category (exact): 10/12 (83%)
+  summary (exact): 0/12 (0%)
+  life_or_safety_risk (exact): 12/12 (100%)
+  property_risk (exact): 11/12 (92%)
+  deadline_hours (exact): 12/12 (100%)
+  people_affected (exact): 12/12 (100%)
+  evidence (exact): 5/12 (42%)
+  evidence (verbatim in complaint): 12/12
+careful | demo complaints | 0 offline estimates, 0 errors
+  category (exact): 29/40 (72%)
+  summary (exact): 0/40 (0%)
+  life_or_safety_risk (exact): 40/40 (100%)
+  property_risk (exact): 40/40 (100%)
+  deadline_hours (exact): 40/40 (100%)
+  people_affected (exact): 32/40 (80%)
+  evidence (exact): 10/40 (25%)
+  evidence (verbatim in complaint): 40/40
+careful | hidden tests | 0 offline estimates, 0 errors
+  category (exact): 9/12 (75%)
+  summary (exact): 0/12 (0%)
+  life_or_safety_risk (exact): 12/12 (100%)
+  property_risk (exact): 12/12 (100%)
+  deadline_hours (exact): 12/12 (100%)
+  people_affected (exact): 12/12 (100%)
+  evidence (exact): 4/12 (33%)
+  evidence (verbatim in complaint): 12/12

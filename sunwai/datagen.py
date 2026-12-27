@@ -36,14 +36,16 @@ def _sample(
     )
 
 
-# TODO(owner): Replace this fictional placeholder and update HERO_TRUTH alongside it.
+# The main demo complaint: fictional, set in exam season. Its truth sits beside it.
 HERO_COMPLAINT = (
-    "There is an exposed live wire beside the Lab 2 entrance, at hand height. "
-    "About 40 students pass it daily. I reported it six days ago and it is still there."
+    "There has been no security guard at the back gate after 6 pm for six days, "
+    "because the guards were moved to exam hall duty. Outsiders are walking in, and "
+    "last night two students were followed to the parking area. About 60 students "
+    "leave through this gate every evening. I reported it and nobody has replied."
 )
 _, HERO_TRUTH = _sample(
-    Category.FACILITIES, HERO_COMPLAINT, safety=True, people=40,
-    evidence="There is an exposed live wire beside the Lab 2 entrance, at hand height.",
+    Category.CONDUCT, HERO_COMPLAINT, safety=True, people=60,
+    evidence="last night two students were followed to the parking area",
 )
 
 _EXAMS = (

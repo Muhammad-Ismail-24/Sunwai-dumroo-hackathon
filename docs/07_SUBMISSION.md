@@ -1,9 +1,9 @@
 # 07 Submission
 
 ## Pitch
-Use only what truly happened. Judges may ask follow-up questions. No real names.
+The main complaint is a **made-up example**. Never say it happened to you. Say "I" only for things that really did.
 
-> I filed a serious complaint at my university during exam season. **[OWNER: one line on what it was about.]** Exam complaints got the attention. Mine got silence. It wasn't less important, just in the wrong queue. So we built Sunwai: a network where agents judge complaints by how serious they are, and lose trust when they ignore one.
+> It's exam season at my university, and every office is busy with exams. Now imagine this complaint arrives: the guards were moved to exam duty, the back gate has had nobody for six days, and last night two students were followed to the parking area. It lands under 30 exam complaints, and nobody replies. It isn't less important, just in the wrong queue. So we built Sunwai: a network where agents judge complaints by how serious they are, and lose trust when they ignore one.
 
 ## Demo script, about 4 minutes
 Check the submission page for the real length limit.
@@ -47,6 +47,6 @@ Be ready to explain: what a signature proves, why a nonce stops replays, why hid
 - [ ] All three attack commands work
 - [ ] All tests pass
 - [ ] No `.env`, keys or `data/runtime` in the upload
-- [ ] The pitch and hero complaint are true, with no real names
+- [ ] The pitch presents the hero complaint as an example, with no real names
 - [ ] The numbers in the write-up match the final run
 - [ ] Submitted by 6:00 PM, leaving 30 minutes spare

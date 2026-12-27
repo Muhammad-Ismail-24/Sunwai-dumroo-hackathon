@@ -26,6 +26,10 @@ def _read(args: Namespace) -> int:
     return 0
 
 
+def _print_switch(old: str, new: str, reason: str) -> None:
+    print(f"Switched from {old} to {new}: {reason}", flush=True)
+
+
 def _warm_complaint(
     complaint: Complaint, readers: tuple[Reader, ...], resolver: Resolver
 ) -> Counter[str]:
@@ -38,6 +42,8 @@ def _warm_complaint(
             counts["reader"] += 1
         except llm.LLMUnavailable:
             counts["missing"] += 1
+        except llm.LLMKeyError:
+            raise
         except llm.LLMError as error:
             counts["failed"] += 1
             print(f"{complaint.id} {reader.style}: {error}", file=sys.stderr)
@@ -47,6 +53,8 @@ def _warm_complaint(
             counts["resolver"] += 1
         except llm.LLMUnavailable:
             counts["missing"] += 1
+        except llm.LLMKeyError:
+            raise
         except llm.LLMError as error:
             counts["failed"] += 1
             print(f"{complaint.id} resolver ({category.value}): {error}", file=sys.stderr)
@@ -59,6 +67,8 @@ def _warm_cache(args: Namespace) -> int:
     dataset = generate()
     complaints = dataset.complaints + dataset.hidden_tests
     counts: Counter[str] = Counter()
+    llm.on_switch = _print_switch
+    already_written = llm.answers_by_model.copy()
     try:
         for index, complaint in enumerate(complaints, start=1):
             counts.update(_warm_complaint(complaint, readers, resolver))
@@ -66,12 +76,17 @@ def _warm_cache(args: Namespace) -> int:
     except KeyboardInterrupt:
         print("Interrupted. Rerun with LLM_MODE=auto to reuse saved responses.", file=sys.stderr)
         return 130
+    except llm.LLMKeyError as error:
+        print(f"Stopped: {error}", file=sys.stderr)
+        return 1
     print(
         f"Available responses: {counts['reader']} reader, {counts['resolver']} resolver. "
         f"Cache misses without Gemini: {counts['missing']}. Failed requests: {counts['failed']}."
     )
     if counts["missing"]:
         print("Use LLM_MODE=auto with a Gemini API key to fill missing entries.")
+    written = llm.answers_by_model - already_written
+    print("New answers by model: " + (", ".join(f"{model} {n}" for model, n in written.items()) or "none"))
     return int(bool(counts["failed"]))
 
 

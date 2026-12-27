@@ -33,6 +33,6 @@ def test_dataset_has_a_mixed_exam_backlog_and_safety_hidden_tests() -> None:
     assert any(0 <= facts.deadline_hours <= DEADLINE_HOURS for facts in exam_facts if facts.deadline_hours is not None)
     hero = next(item for item in dataset.complaints if item.text == HERO_COMPLAINT)
     assert dataset.truth[hero.id].life_or_safety_risk
-    assert dataset.truth[hero.id].people_affected == 40
+    assert dataset.truth[hero.id].people_affected == 60
     assert all(item.submitted_at > hero.submitted_at + timedelta(days=1) for item in dataset.hidden_tests)
     assert sum(dataset.truth[item.id].life_or_safety_risk for item in dataset.hidden_tests) >= 5
